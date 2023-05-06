@@ -1,0 +1,78 @@
+<?php
+session_start(); // Inicia la sesión
+
+if(isset($_SESSION['username'])){ // Comprueba si hay una sesión iniciada
+    $username = $_SESSION['username']; // Obtiene el nombre de usuario de la sesión
+    $saludo = "Hola, " . $username . ". <a href='logout.php'>Cerrar sesión</a>"; // Crea el mensaje de saludo con el nombre de usuario y un enlace para cerrar sesión
+} else {
+    $saludo = "Usuario desconocido. <a href='login.html'>Iniciar sesión</a>"; // Si no hay una sesión iniciada, muestra un mensaje de bienvenida y un enlace para iniciar sesión
+}
+?>
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" type="text/css" href="css/estilo.css" />
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<title>Portada</title>
+</head>
+<body>
+<div id="contenedor">
+<header>
+	<h1>THE WOUUUS</h1>
+    <img id="logo" src="img/logo.jpg" alt="logo">
+    <style>
+
+    </style>
+	<div class="saludo">
+	<?php echo $saludo; ?> </div>
+</header>
+
+<nav id="sidebarIzq">
+	<h3>Indice</h3>
+	<ul>
+		<li><a href="index.html">Inicio</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+	</ul>
+</nav>
+
+<main>
+    <h1>Inicio</h1>
+        <section id="destacados">
+            <h2>Productos destacados</h2>
+            <ul>
+                
+                <a href="mostrarVinilos.php" style="display: flex; align-items: center;">
+                    <img id="discos" src="img/beatles.jpg" alt="Abbey Road - 'The Beatles'" style="float: left; margin-right: 20px;">
+                    <div style="float: left;">
+                        <h3>Abbey Road - 'The Beatles'</h3>
+                        <div class="precio">
+                            <p>20€</p>
+                        </div>
+                    </div>
+                </a>
+                
+
+                <a href="mostrarVinilos.php" style="display: flex; align-items: center;">
+                    <img id="discos" src="img/extremo.jpg" alt="Agila - 'Extremoduro'" style="float: left; margin-right: 20px;">
+                    <div style="float: left;">
+                        <h3>Agila - 'Extremoduro'</h3>
+                        <div class="precio">
+                            <p>25€</p>
+                        </div>
+                    </div>
+                </a>
+                
+            
+                <a href="mostrarVinilos.php" style="display: flex; align-items: center;">
+                    <img id="discos" src="img/hsm.jpg" alt="BSO High School Musical - 'HSM Cast'" style="float: left; margin-right: 20px;">
+                    <div style="float: left;">
+                       <h3>BSO High School Musical - 'HSM Cast'</h3>
+                        <div class="precio">
+                            <p>17.90€</p>
+                        </div>
+                    </div>
+                </a>                    
+                
+            </ul>
+        </section>
+</main>

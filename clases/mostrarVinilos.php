@@ -1,52 +1,32 @@
 <?php
-require_once '../config.php';
-use Cliente;
-use Vinilos;
 
-$tituloPagina='Catalogo Vinilos';
-$ropa = Ropa::mostrarproducto($_REQUEST["id"]);
-    $id = $ropa["ID"];
-    $nombre = $ropa["Nombre"];
-    $descripcion = $ropa["Descripcion"];
-    $stock = $ropa["Stock"];
-    $precio = $ropa["Precio"];
-    $categoria = $ropa["Categoria"];
-    $talla = $ropa["Talla"];
-    $color = $ropa["Color"];
-    $imagen = $ropa["Imagen"];
+namespace es\ucm\fdi\abd;
 
-$elimina= "";
-$modo = "";
-$reportador = $_SESSION['nombre'];
-$val = Valoracion::getValoracion($reportador,$id);
-if ($val != null) {
-    $modo .= "Edita";
-    $elimina .= <<<EOS
-                <form action='eliminarValoracion.php' method="POST">
-                    <input type="hidden" name= "user" value= $reportador>
-                    <input type="hidden" name= "idP" value= $id>
-                    <button type='submit'>Eliminar valoración</button>
-                </form>
-                EOS;
-    $form = buildReviewForm($id, $val->getTitulo(), $val->getDescripcion(), $val->getEstrelllas());
-}
-else{
-    $modo .= "Nueva";
-    $form = buildReviewForm($id, "", "");
-}
+require_once 'config.php';
+use es\ucm\fdi\abd\Cliente;
+use es\ucm\fdi\abd\Vinilos;
 
-$contenidoPrincipal=<<<EOS
-    <h1>$modo valoración del producto</h1>
+$tituloPagina = 'Catálogo Vinilos';
+$vinilo = Vinilos::mostrarProducto($_REQUEST["id"]);
+$id = $vinilo["ID"];
+$nombre = $vinilo["Nombre"];
+$descripcion = $vinilo["Descripcion"];
+$precio = $vinilo["Precio"];
+$categoria = $vinilo["Categoria"];
+$artista = $vinilo["Artista"];
+$genero = $vinilo["Genero"];
+$imagen = $vinilo["Imagen"];
+
+$contenidoPrincipal = <<<EOS
     <div class="formularioValoracion-seccion">Ficha de producto</div>
-        <div class="producto">
-        <img alt=$descripcion src=$imagen>
+    <div class="producto">
+        <img alt="$descripcion" src="$imagen">
         <h4>$nombre</h4>
+        <h5>$artista</h5>
         <h5>$categoria</h5>
-        <h5>$talla</h5>
         <p>$descripcion</p>
-        <p>$color</p>
+        <p>$genero</p>
         <p>$precio €</p>
-        </div>
-    $form $elimina
+    </div>
 EOS;
-require __DIR__.'/includes/vistas/plantillas/plantilla.php';
+?>

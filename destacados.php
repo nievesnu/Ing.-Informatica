@@ -30,8 +30,8 @@ if(isset($_SESSION['username'])){ // Comprueba si hay una sesión iniciada
 <nav id="sidebarIzq">
 	<h3>Indice</h3>
 	<ul>
-		<li><a href="index.html">Inicio</a></li>
-        <li><a href="contacto.html">Contacto</a></li>
+		<li><a href="index.php">Inicio</a></li>
+        <li><a href="contacto.php">Contacto</a></li>
 	</ul>
 </nav>
 
@@ -41,7 +41,7 @@ if(isset($_SESSION['username'])){ // Comprueba si hay una sesión iniciada
             <h2>Productos destacados</h2>
             <ul>
                 
-                <a href="mostrarVinilos.php" style="display: flex; align-items: center;">
+                <a href="inicio/mostrarVinilos.php" style="display: flex; align-items: center;">
                     <img id="discos" src="img/beatles.jpg" alt="Abbey Road - 'The Beatles'" style="float: left; margin-right: 20px;">
                     <div style="float: left;">
                         <h3>Abbey Road - 'The Beatles'</h3>
@@ -52,7 +52,7 @@ if(isset($_SESSION['username'])){ // Comprueba si hay una sesión iniciada
                 </a>
                 
 
-                <a href="mostrarVinilos.php" style="display: flex; align-items: center;">
+                <a href="inicio/mostrarVinilos.php" style="display: flex; align-items: center;">
                     <img id="discos" src="img/extremo.jpg" alt="Agila - 'Extremoduro'" style="float: left; margin-right: 20px;">
                     <div style="float: left;">
                         <h3>Agila - 'Extremoduro'</h3>
@@ -63,7 +63,7 @@ if(isset($_SESSION['username'])){ // Comprueba si hay una sesión iniciada
                 </a>
                 
             
-                <a href="mostrarVinilos.php" style="display: flex; align-items: center;">
+                <a href="inicio/mostrarVinilos.php" style="display: flex; align-items: center;">
                     <img id="discos" src="img/hsm.jpg" alt="BSO High School Musical - 'HSM Cast'" style="float: left; margin-right: 20px;">
                     <div style="float: left;">
                        <h3>BSO High School Musical - 'HSM Cast'</h3>

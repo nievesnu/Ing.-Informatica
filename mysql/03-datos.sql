@@ -1,7 +1,7 @@
 /*
   Recuerda que deshabilitar la opción "Enable foreign key checks" para evitar problemas a la hora de importar el script.
 */
-use thee_wouuus;
+use the_wouuus;
 
 TRUNCATE TABLE `calificaciones`;
 TRUNCATE TABLE `clientes`;

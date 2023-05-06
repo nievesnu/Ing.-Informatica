@@ -1,6 +1,6 @@
 <?php
 require_once __DIR__."config.php";
-use FormularioLogin as FormularioLogin;
+use es\ucm\fdi\abd\FormularioLogin as FormularioLogin;
 
 $tituloPagina = 'Login';
 

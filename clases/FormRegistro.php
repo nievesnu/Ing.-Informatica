@@ -1,9 +1,9 @@
 <?php
-namespace entregable;
+namespace es\ucm\fdi\abd\;
 
-use Aplicacion as Aplicacion;
-use Formulario as Formulario;
-use Cliente as Cliente;
+use es\ucm\fdi\abd\Aplicacion as Aplicacion;
+use es\ucm\fdi\abd\Formulario as Formulario;
+use es\ucm\fdi\abd\Cliente as Cliente;
 
 class FormularioRegistro extends Formulario {
 

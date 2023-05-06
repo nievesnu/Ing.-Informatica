@@ -1,0 +1,13 @@
+<?php
+session_start();
+require_once __DIR__.'/includes/config.php';
+
+unset($_SESSION['login']);
+unset($_SESSION['nombre']);
+unset($_SESSION['ID']);
+
+session_destroy();
+
+header('Location: index.php');
+exit();
+?>

@@ -1,6 +1,7 @@
 <?php
+namespace es\ucm\fdi\abd;
 
-use Aplicacion as Aplicacion;
+use es\ucm\fdi\abd\Aplicacion as Aplicacion;
 
 class Vinilo {
   public $id;
@@ -35,8 +36,8 @@ class Vinilo {
   }
 }
 
-$vinilo = new Vinilo(1, "The Dark Side of the Moon", "Pink Floyd", 1973, "Rock Progresivo", 1, "Octavo álbum de estudio de Pink Floyd, considerado como uno de los mejores álbumes de la historia de la música", 100.00);
-$vinilo->mostrarInformacion();
+//$vinilo = new Vinilo(1, "The Dark Side of the Moon", "Pink Floyd", 1973, "Rock Progresivo", 1, "Octavo álbum de estudio de Pink Floyd, considerado como uno de los mejores álbumes de la historia de la música", 100.00);
+//$vinilo->mostrarInformacion();
 
 private static function anadir($vinilo) {
   $result = false;

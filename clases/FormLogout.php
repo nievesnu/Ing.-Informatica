@@ -4,7 +4,7 @@ namespace es\ucm\fdi\abd;
 
 use es\ucm\fdi\abd\Formulario;
 
-class FormularioLogout extends Formulario {
+class FormLogout extends Formulario {
 
     public function __construct() {
         parent::__construct('formLogout', ['action' => 'logout.php', 'urlRedireccion' => 'index.php']);

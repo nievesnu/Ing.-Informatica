@@ -1,11 +1,11 @@
 <?php
 session_start();
 require_once __DIR__.'config.php';
-use es\ucm\fdi\abd\FormularioLogout as FormularioLogout;
+use es\ucm\fdi\abd\FormuLogout as FormLogout;
 
 $tituloPagina = "Logout";
 
-$formLogout = new FormularioLogout();
+$formLogout = new FormLogout();
 $htmlForm = $formLogout->gestiona();
 
 $contenidoPrincipal = <<<EOS

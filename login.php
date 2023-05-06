@@ -1,10 +1,10 @@
 <?php
 require_once __DIR__."config.php";
-use es\ucm\fdi\abd\FormularioLogin as FormularioLogin;
+use es\ucm\fdi\abd\FormLogin as FormLogin;
 
 $tituloPagina = 'Login';
 
-$formLogin = new FormularioLogin();
+$formLogin = new FormLogin();
 $htmlFormLogin = $formLogin->gestiona();
 
 $contenidoPrincipal=<<<EOS

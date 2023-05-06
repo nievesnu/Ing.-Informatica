@@ -1,10 +1,10 @@
 <?php
 require_once 'includes/config.php';
-use FormularioRegistro as FormularioRegistro;
+use FormRegistro as FormRegistro;
 
 $tituloPagina = 'Registro';
 
-$formReg = new FormularioRegistro();
+$formReg = new FormRegistro();
 $htmlForm = $formReg->gestiona();
 
 $contenidoPrincipal=<<<EOS

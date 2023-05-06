@@ -5,7 +5,7 @@ use es\ucm\fdi\abd\Aplicacion as Aplicacion;
 use es\ucm\fdi\abd\Formulario as Formulario;
 use es\ucm\fdi\abd\Cliente as Cliente;
 
-class FormularioRegistro extends Formulario {
+class FormRegistro extends Formulario {
 
     const PATHINFO_EXTENSION = 4;
 

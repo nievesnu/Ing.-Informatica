@@ -6,7 +6,7 @@ use es\ucm\fdi\abd\Aplicacion as Aplicacion;
 use es\ucm\fdi\abd\Formulario as Formulario;
 use es\ucm\fdi\abd\Cliente as Cliente;
 
-class FormularioLogin extends Formulario {
+class FormLogin extends Formulario {
 
     public function __construct() {
         parent::__construct('formLogin', ['urlRedireccion' => 'index.php']);

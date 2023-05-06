@@ -1,4 +1,5 @@
 <?php
+namespace es\ucm\fdi\abd;
 /**
  * Clase que mantiene el estado global de la aplicación.
  */

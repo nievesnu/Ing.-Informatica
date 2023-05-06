@@ -10,15 +10,15 @@
       <img id="logo" src="img/logo.jpg" alt="The Wouuus">
       <h1>The Wouuus</h1>
       <div class="saludo">
-        Usuario desconocido. <a href="login.html">Iniciar sesión</a> | <a href="registro.html">Registrarse</a>
+        Usuario desconocido. <a href="login.html">Iniciar sesión</a> | <a href="registro.php">Registrarse</a>
       </div>
     </header>
     <div id="contenedor">
       <nav id="sidebarIzq">
         <h2>Navegación</h2>
         <ul>
-          <li><a href="contacto.html">Contacto</a></li>
-          <li><a href="destacados.html">Destacados</a></li>
+          <li><a href="contacto.php">Contacto</a></li>
+          <li><a href="destacados.php">Destacados</a></li>
         </ul>
       </nav>
       <main>

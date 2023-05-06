@@ -86,13 +86,14 @@ public function compruebaPassword($password){
 
 private function guarda() {
     $conn = Aplicacion::getInstance()->getConexionBd();
-    $query=sprintf("INSERT INTO usuarios(ID, Nombre, Dirección, Telefono, Email) 
+    $query=sprintf("INSERT INTO clientes(ID, Nombre, Dirección, Telefono, Email, Contraseña) 
         VALUES('%s', '%s', '%s', '%s', '%s', '%s', '%s')"
         , $conn->real_escape_string($this->id_cliente)
         , $conn->real_escape_string($this->nombre)
         , $conn->real_escape_string($this->direccion)
         , $conn->real_escape_string($this->telefono)
         , $conn->real_escape_string($this->email));
+        , $conn->real_escape_string($this->password));
     if ( ! $conn->query($query) ) {
         error_log("Error BD ({$conn->errno}): {$conn->error}");
         return false;
@@ -161,81 +162,62 @@ private static function hashPassword($password){
     return password_hash($password, PASSWORD_DEFAULT);
 }
 
-private static function inserta($usuario)
+private static function inserta($cliente)
     {
         $result = false;
         $conn = Aplicacion::getInstance()->getConexionBd();
-        $query=sprintf("INSERT INTO usuarios(Correo, Contraseña, Nombreusuario, Código_Postal, Nombre, Dirección, FotoPerfil) VALUES 
-            ('%s', '%s', '%s', '%s', '%s', '%s', '%s')"
-            , $conn->real_escape_string($usuario->email)
-            , $conn->real_escape_string($usuario->password)
-            , $conn->real_escape_string($usuario->nombreUsuario)
-            , $conn->real_escape_string($usuario->codPostal)
-            , $conn->real_escape_string($usuario->nombre)
-            , $conn->real_escape_string($usuario->direccion)
-            , $conn->real_escape_string($usuario->imagen)
-        );
+        $query=sprintf("INSERT INTO clientes(ID, Nombre, Dirección, Telefono, Email, Contraseña) 
+        VALUES('%s', '%s', '%s', '%s', '%s', '%s', '%s')"
+        , $conn->real_escape_string($this->id_cliente)
+        , $conn->real_escape_string($this->nombre)
+        , $conn->real_escape_string($this->direccion)
+        , $conn->real_escape_string($this->telefono)
+        , $conn->real_escape_string($this->email));
+        , $conn->real_escape_string($this->password));
         if ( $conn->query($query) ) {
-            $usuario->id = $conn->insert_id;
-            $result = self::insertaRoles($usuario);
+            $cliente->id = $conn->insert_id;
         } else {
             error_log("Error BD ({$conn->errno}): {$conn->error}");
         }
         return $result;
     }
-    private static function actualiza($usuario)
+    private static function actualiza($cliente)
     {
         $result = false;
         $conn = Aplicacion::getInstance()->getConexionBd();
-        $query=sprintf("UPDATE usuarios U SET Correo = '%s', Contraseña = '%s', Nombreusuario = '%s', Código_Postal='%s', Nombre='%s', Dirección='%s', FotoPerfil='%s' WHERE U.id=%d"
-            , $conn->real_escape_string($usuario->email)
-            , $conn->real_escape_string($usuario->password)
-            , $conn->real_escape_string($usuario->nombreUsuario)
-            , $conn->real_escape_string($usuario->codPostal)
-            , $conn->real_escape_string($usuario->nombre)
-            , $conn->real_escape_string($usuario->direccion)
-            , $conn->real_escape_string($usuario->imagen)
-            , $usuario->id
+        $query=sprintf("UPDATE clientes C SET Correo = '%s', Contraseña = '%s', Nombre = '%s', Dirección='%s', Telefono='%s' WHERE C.id=%d"
+        , $conn->real_escape_string($this->id_cliente)
+        , $conn->real_escape_string($this->nombre)
+        , $conn->real_escape_string($this->direccion)
+        , $conn->real_escape_string($this->telefono)
+        , $conn->real_escape_string($this->email)
+        , $conn->real_escape_string($this->password)
+        , $cliente->id
         );
-        if ( $conn->query($query) ) {
-            $result = self::borraRoles($usuario);
-            if ($result) {
-                $result = self::insertaRoles($usuario);
-            }
-        } else {
-            error_log("Error BD ({$conn->errno}): {$conn->error}");
-        }
-        
+       
         return $result;
     }
 
-    private static function borra($usuario)
+    private static function borra($cliente)
     {
-        return self::borraPorId($usuario->id);
+        return self::borraPorId($cliente->id_cliente);
     }
     
-    private static function borraPorId($idUsuario)
+    private static function borraPorId($id_cliente)
     {
-        if (!$idUsuario) {
+        if (!$id_cliente) {
             return false;
         } 
-        /* Los roles se borran en cascada por la FK
-         * $result = self::borraRoles($usuario) !== false;
-         */
+        
         $conn = Aplicacion::getInstance()->getConexionBd();
-        $query = sprintf("DELETE FROM usuarios U WHERE U.id = %d"
-            , $idUsuario
+        $query = sprintf("DELETE FROM clientes C WHERE c.id_cliente = %d"
+            , $id_cliente;
         );
         if ( ! $conn->query($query) ) {
             error_log("Error BD ({$conn->errno}): {$conn->error}");
             return false;
         }
         return true;
-    }
-
-    public function compruebaPassword($password)
-    {
-        return password_verify($password, $this->password);
     }
 
     public function guarda()

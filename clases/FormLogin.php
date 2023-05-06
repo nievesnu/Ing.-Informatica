@@ -1,8 +1,10 @@
 <?php
 
-use Aplicacion as Aplicacion;
-use Formulario as Formulario;
-use Cliente as Cliente;
+namespace es\ucm\fdi\abd;
+
+use es\ucm\fdi\abd\Aplicacion as Aplicacion;
+use es\ucm\fdi\abd\Formulario as Formulario;
+use es\ucm\fdi\abd\Cliente as Cliente;
 
 class FormularioLogin extends Formulario {
 

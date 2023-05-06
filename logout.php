@@ -1,14 +1,19 @@
 <?php
 session_start();
 require_once __DIR__.'config.php';
-use FormularioLogout as FormularioLogout;
+use es\ucm\fdi\abd\FormularioLogout as FormularioLogout;
 
-unset($_SESSION['login']);
-unset($_SESSION['nombre']);
-unset($_SESSION['ID']);
+$tituloPagina = "Logout";
 
-session_destroy();
+$formLogout = new FormularioLogout();
+$htmlForm = $formLogout->gestiona();
 
-header('Location: index.php');
-exit();
+$contenidoPrincipal = <<<EOS
+        <div class="contenedor">
+       
+        <p> Gracias por visitar nuestra web. Hasta pronto. </p>
+
+        </div> 
+    EOS;
+
 ?>

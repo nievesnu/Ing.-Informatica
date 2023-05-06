@@ -1,5 +1,5 @@
 <?php
-namespace es\ucm\fdi\abd\;
+namespace es\ucm\fdi\abd;
 
 use es\ucm\fdi\abd\Aplicacion as Aplicacion;
 use es\ucm\fdi\abd\Formulario as Formulario;
@@ -21,7 +21,7 @@ class FormularioRegistro extends Formulario {
 
         // Se generan los mensajes de error si existen.
         $htmlErroresGlobales = self::generaListaErroresGlobales($this->errores);
-        $erroresCampos = self::generaErroresCampos(['email', 'nombre',  'direccion', 'telefono'],
+        $erroresCampos = self::generaErroresCampos(['email', 'nombre',  'direccion', 'telefono', 'password'],
                                              $this->errores, 'span', array('class' => 'error'));
 
         $html = <<<EOF
@@ -52,6 +52,12 @@ class FormularioRegistro extends Formulario {
                 <input id="telefono" type="text" name="telefono" value="$telefono" />
                 {$erroresCampos['telefono']}
             </div> 
+
+            <div>
+                <label for="password">Password:</label>
+                <input id="password" type="password" name="password" />
+                {$erroresCampos['password']}
+            </div>
 
             <div>
                 <button type="submit" name="registro">Registrar</button>
@@ -89,6 +95,12 @@ class FormularioRegistro extends Formulario {
         if ( ! $telefono || empty($telefono) ) {
             $this->errores['telefono'] = 'El código portal no puede estar vacío.';
         }
+
+        $password = trim($datos['password'] ?? '');
+        $password = filter_var($password, FILTER_SANITIZE_FULL_SPECIAL_CHARS);
+        if ( ! $password || mb_strlen($password) < 5 ) {
+            $this->errores['password'] = 'La contraseña tiene que tener una longitud de al menos 5 caracteres.';
+        }
        
 
         if (count($this->errores) === 0) {
@@ -98,7 +110,7 @@ class FormularioRegistro extends Formulario {
                 $this->errores[] = "El cliente ya existe";
             }
             else{
-                $cliente = Cliente::crea($email,$nombre,$direccion,$telefono);
+                $cliente = Cliente::crea($email,$nombre,$direccion,$telefono,$password);
     
                 $_SESSION['login']=true;
                 $_SESSION['telefono'] = $cliente->getTelefono();
@@ -110,7 +122,7 @@ class FormularioRegistro extends Formulario {
         }
     }
 
-    //Este código pertenece al bitbucket que nos ha aportado el profesor de la asignatura Javier Agapito.
+    //Este código pertenece al bitbucket que nos ha aportado el profesor de la asignatura Aplicaciones Web Javier Agapito.
     //Los diferentes creadores de los scripts utilizados están reconocidos encima de sus correspondientes scripts
     /**
      * Check $_FILES[][name]

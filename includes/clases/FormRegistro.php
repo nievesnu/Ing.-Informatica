@@ -104,7 +104,7 @@ class FormRegistro extends Formulario {
 
         if (count($this->errores) === 0) {
 
-            $cliente = Cliente::buscaCliente($nombre);
+            $cliente = Cliente::buscaClienteporNombre($nombre);
             if($cliente){
                 $this->errores[] = "El cliente ya existe";
             }

@@ -14,4 +14,5 @@ $contenidoPrincipal=<<<EOS
     $htmlForm;
 EOS;
 
+require(__DIR__ .'/includes/plantillas/plantilla.php');
 ?>

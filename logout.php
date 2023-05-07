@@ -18,4 +18,5 @@ $contenidoPrincipal = <<<EOS
         </div> 
     EOS;
 
+    require('/includes/plantillas/plantilla.php');
 ?>

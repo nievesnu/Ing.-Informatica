@@ -13,4 +13,6 @@ $contenidoPrincipal=<<<EOS
     <h1>Acceso al sistema</h1>
     $htmlFormLogin
 EOS;
+
+require(__DIR__ .'/includes/plantillas/plantilla.php');
 ?>

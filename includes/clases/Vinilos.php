@@ -3,7 +3,7 @@ namespace proyecto_abd;
 
 use proyecto_abd\Aplicacion as Aplicacion;
 
-class Vinilo {
+class Vinilos {
   public $id;
   public $titulo;
   public $artista;
@@ -24,7 +24,7 @@ class Vinilo {
     $this->valor = $valor;
   }
 
-  function mostrarInformacion($id) {
+  public function mostrarInformacion($id) {
     echo "ID: " . $this->id . "<br>";
     echo "Título: " . $this->titulo . "<br>";
     echo "Artista: " . $this->artista . "<br>";
@@ -42,7 +42,7 @@ class Vinilo {
   private static function anadir($vinilo) {
     $result = false;
     $conn = Aplicacion::getInstance()->getConexionBd();
-    $query = sprintf("INSERT INTO vinilo(ID, Titulo, Artista, Lanzamiento, Genero, Id Genero, Descripción, Valor) 
+    $query = sprintf("INSERT INTO vinilo(id_vinilo, titulo, artista, anio_lanzamiento, genero, id_genero, descripción, valor) 
                     VALUES ('%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s')"
                     , $conn->real_escape_string($vinilo->id)
                     , $conn->real_escape_string($vinilo->titulo)
@@ -62,13 +62,13 @@ class Vinilo {
   }
 
   public static function eliminarVinilo($id){
-    $result = Vinilo::eliminar($id);
+    $result = Vinilos::eliminar($id);
   }
 
   private static function eliminar($id) {
     $result = false;
     $conn = Aplicacion::getInstance()->getConexionBd();
-    $query = sprintf("DELETE * FROM vinilos V WHERE V.id = $id");
+    $query = sprintf("DELETE * FROM vinilos V WHERE V.id_vinilo = $id");
     if ($conn->query($query)){
         $result = true;
     }else{
@@ -83,25 +83,21 @@ class Vinilo {
   }
 
   static function buscarVinilos($id) {
+    $result = false;
     $conn = Aplicacion::getInstance()->getConexionBd();
     $query = "SELECT * FROM vinilos WHERE ID = '$id'";
-    $vinilo = array('ID', 'Titulo', 'Artista', 'Lanzamiento', 'Genero', 'ID_Genero', 'Descripcion', 'Valor');
-    $result = $conn->query($query);
-    if ($result != null){
-        $resultado = $result->fetch_assoc();
-        $vinilo['ID'] = $id;
-        $vinilo['Titulo'] = $resultado['Titulo'];
-        $vinilo['Artista'] = $resultado['Artista']; 
-        $vinilo['Lanzamiento'] = $resultado['Lanzamiento'];
-        $vinilo['Genero'] = $resultado['Genero'];
-        $vinilo['ID_Genero'] = $resultado['ID_Genero']; 
-        $vinilo['Descripcion'] = $resultado['Descripcion'];
-        $vinilo['Valor'] = $resultado['Valor'];
-        return $vinilo;
-    }else{
-        error_log("Error BD ({$conn->errno}):{$conn->error}");
-    }
+    $rs = $conn->query($query);
+    if ($rs) {
+      $fila = $rs->fetch_assoc();
+      if ($fila) {
+          $result = new Vinilos($fila['id_vinilo'], $fila['titulo'],
+          $fila['artista'], $fila['anio_lanzamiento'], $fila['genero'], $fila['id_genero'], $fila['descripcion'], $fila['valor']);
+      }
+      $rs->free();
+  } else {
+      error_log("Error BD ({$conn->errno}): {$conn->error}");
+  }
 
-    return $vinilo;
+    return $result;
   }
 }

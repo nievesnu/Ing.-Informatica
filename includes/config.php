@@ -14,7 +14,7 @@ define('BD_PASS', 'the_Wouuus');
  * Parámetros de configuración utilizados para generar las URLs y las rutas a ficheros en la aplicación
  */
 define('RAIZ_APP', __DIR__);
-define('RUTA_APP', '/proyecto_abd'); /// cambiar a donde esta la app
+define('RUTA_APP', '/Nieves_ABD/proyecto_abd/'); /// cambiar a donde esta la app
 define('RUTA_IMGS', RUTA_APP.'/img');
 define('RUTA_CSS', RUTA_APP.'/css');
 define('RUTA_JS', RUTA_APP.'/js');
@@ -34,10 +34,10 @@ date_default_timezone_set('Europe/Madrid');
 spl_autoload_register(function ($class) {
     
     // project-specific namespace prefix
-    $prefix = 'proyecto_abd';
+    $prefix = 'proyecto_abd\\';
     
     // base directory for the namespace prefix
-    $base_dir = __DIR__ . '/includes/';
+    $base_dir = implode(DIRECTORY_SEPARATOR, [__DIR__, 'clases', '']);
     
     // does the class use the namespace prefix?
     $len = strlen($prefix);

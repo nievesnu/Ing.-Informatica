@@ -14,11 +14,10 @@ class Cliente
     private $email;
     private $password;
 
-    public static function login($nombre, $password)
-    {
-        $cliente = self::buscaCliente($nombre);
-        if ($cliente && $nombre->compruebaPassword($password)) {
-            return true;
+    public static function login($nombre, $password){
+        $cliente = self::buscaClienteporNombre($nombre);
+        if ($cliente && $cliente->compruebaPassword($password)) {
+            return $cliente;
         }
         return false;
     }
@@ -41,7 +40,7 @@ class Cliente
         return $this->id_cliente;
     }
     public function setId($id_cliente) {
-        return $this = $id_cliente;
+         $this->id_cliente = $id_cliente;
     }
 
     public function getNombre() {
@@ -55,7 +54,7 @@ class Cliente
         return $this->password;
     }
     public function setPassword($password) {
-        return $this = $password;
+        $this->password = $password;
     }
 
     public function getDireccion() {
@@ -82,19 +81,27 @@ class Cliente
     private function guarda_interna() {
         $conn = Aplicacion::getInstance()->getConexionBd();
         $query=sprintf("INSERT INTO clientes(ID, Nombre, Dirección, Telefono, Email, Contraseña) 
-            VALUES('%s', '%s', '%s', '%s', '%s', '%s', '%s')"
-            , $conn->real_escape_string($this->id_cliente)
+            VALUES('%s', '%s', '%s', '%s', '%s')"
             , $conn->real_escape_string($this->nombre)
             , $conn->real_escape_string($this->direccion)
             , $conn->real_escape_string($this->telefono)
             , $conn->real_escape_string($this->email)
             , $conn->real_escape_string($this->password));
-        if ( ! $conn->query($query) ) {
+        $rs = $conn->query($query);
+        if ($rs) {
+            $fila = $rs->fetch_assoc();
+            if ($fila) {
+                $result = new Cliente($fila['ID'], $fila['Nombre'],
+                $fila['Dirección'], $fila['Teléfono'], $fila['Correo'], $fila['Password']);
+            }
+            $rs->free();
+        }else{
             error_log("Error BD ({$conn->errno}): {$conn->error}");
+            file_put_contents("falloBD.txt",$query);
             return false;
         }
         $this->id_cliente = $conn->insert_id;
-        return $this;
+        return $result;
     }
 
     
@@ -103,7 +110,7 @@ class Cliente
         return self::inserta($this);
     }
 
-    public static function buscaCliente() {
+    public static function buscaClientes() {
         $conn = Aplicacion::getInstance()->getConexionBd();
         $query = sprintf("SELECT * FROM clientes C");
         $rs = $conn->query($query);

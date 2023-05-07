@@ -137,4 +137,15 @@ class Aplicacion
 		}
 		return $this->conn;
 	}
+
+	public function generaVista(string $rutaVista, &$params)
+    {
+        $this->compruebaInstanciaInicializada();
+        $params['app'] = $this;
+        if (mb_strlen($rutaVista) > 0 && mb_substr($rutaVista, 0, 1) !== '/') {
+            $rutaVista = '/' . $rutaVista;
+        }
+        $rutaVista = "/vistas{$rutaVista}";
+        include(__DIR__. $rutaVista);
+    }
 }

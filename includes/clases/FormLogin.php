@@ -47,35 +47,37 @@ class FormLogin extends Formulario {
     protected function procesaFormulario(&$datos)
     {
         $this->errores = [];
-
+    
         $nombre = trim($datos['nombre'] ?? '');
         $nombre = filter_var($nombre, FILTER_SANITIZE_FULL_SPECIAL_CHARS);
-
-        if ( ! $nombre || empty($nombre) ) {
+    
+        if (empty($nombre)) {
             $this->errores['nombre'] = 'El nombre de usuario no puede estar vacío';
         }
-        
+    
         $password = trim($datos['password'] ?? '');
         $password = filter_var($password, FILTER_SANITIZE_FULL_SPECIAL_CHARS);
-
-        if ( ! $password || empty($password) ) {
+    
+        if (empty($password)) {
             $this->errores['password'] = 'La contraseña no puede estar vacía.';
         }
-        
+    
         if (count($this->errores) === 0) {
             $cliente = Cliente::login($nombre, $password);
-        
+    
             if (!$cliente) {
-                $this->errores[] = "El usuario o el password no coinciden";
+                $this->errores[] = "El usuario o la contraseña son incorrectos.";
             } else {
+                session_start();
                 $_SESSION['login'] = true;
-                $_SESSION['nombre'] = $this->getNombre();
-                $_SESSION['id_cliente'] = $this->getID();
-                $_SESSION['email'] = $this->getEmail();
-                $_SESSION['password'] = $this->getPassword(); 
-                $_SESSION['telefono'] = $this->getTelefono();
-                $_SESSION['direccion'] = $this->getDireccion();
+                $_SESSION['nombre'] = $cliente->getNombre();
+                $_SESSION['id_cliente'] = $cliente->getID();
+                $_SESSION['email'] = $cliente->getEmail();
+                $_SESSION['password'] = $cliente->getPassword(); 
+                $_SESSION['telefono'] = $cliente->getTelefono();
+                $_SESSION['direccion'] = $cliente->getDireccion();
             }
         }
     }
+    
 }

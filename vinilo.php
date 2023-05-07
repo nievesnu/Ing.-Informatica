@@ -2,13 +2,14 @@
 
 require_once __DIR__ . '/includes/config.php';
 
-use proyecto_abd\Vinilo;
+use proyecto_abd\Vinilos;
 
 $tituloPagina = "Vista de Vinilos";
 
-$vinilo = Vinilo::mostrarInformacion($_REQUEST["id"]);
+$vinilo = Vinilos::buscarVinilos($_GET["id"]);
+
 if ($vinilo != null) {
-    $id = $this->getId();
+    $id = $vinilo->getId();
     $titulo = $this->getTitulo();
     $artista = $this->getartista();
     $genero = $this->getGenerp();
@@ -38,3 +39,8 @@ if ($vinilo != null) {
         <p>Ha ocurrido un problema y no le podemos mostrar la información del producto</p>
     EOF;
 }
+
+
+require('/includes/plantillas/plantilla.php');
+
+?>

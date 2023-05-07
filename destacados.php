@@ -5,7 +5,7 @@ if(isset($_SESSION['username'])){ // Comprueba si hay una sesión iniciada
     $username = $_SESSION['username']; // Obtiene el nombre de usuario de la sesión
     $saludo = "Hola, " . $username . ". <a href='logout.php'>Cerrar sesión</a>"; // Crea el mensaje de saludo con el nombre de usuario y un enlace para cerrar sesión
 } else {
-    $saludo = "Usuario desconocido. <a href='login.html'>Iniciar sesión</a>"; // Si no hay una sesión iniciada, muestra un mensaje de bienvenida y un enlace para iniciar sesión
+    $saludo = "Usuario desconocido. <a href='login.php'>Iniciar sesión</a>"; // Si no hay una sesión iniciada, muestra un mensaje de bienvenida y un enlace para iniciar sesión
 }
 ?>
 <!DOCTYPE html>

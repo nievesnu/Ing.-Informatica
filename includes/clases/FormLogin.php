@@ -27,7 +27,7 @@ class FormLogin extends Formulario {
         <fieldset>
             <legend>Usuario y contraseña</legend>
             <div>
-                <label for="nombre">Nombre de usuario:</label>
+                <label for="nombre">Usuario:</label>
                 <input id="nombre" type="text" name="nombre" value="$nombre" />
                 {$erroresCampos['nombre']}
             </div>

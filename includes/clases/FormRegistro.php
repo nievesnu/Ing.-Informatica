@@ -49,7 +49,7 @@ class FormRegistro extends Formulario {
             </div> 
 
             <div>
-                <label for="email">Correo electrónico</label>
+                <label for="email">Correo: </label>
                 <input id="email" type="text" name="email" value="$email" />
                 {$erroresCampos['email']}
             </div>

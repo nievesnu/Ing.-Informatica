@@ -15,7 +15,7 @@ class FormLogin extends Formulario {
     protected function generaCamposFormulario(&$datos)
     {
         // Se reutiliza el nombre de usuario introducido previamente o se deja en blanco
-        $nombreCliente = $datos['nombreCliente'] ?? '';
+        $nombreCliente = $datos['nombre'] ?? '';
 
         // Se generan los mensajes de error si existen.
         $htmlErroresGlobales = self::generaListaErroresGlobales($this->errores);

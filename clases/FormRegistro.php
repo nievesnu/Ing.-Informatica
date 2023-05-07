@@ -7,17 +7,17 @@ use es\ucm\fdi\abd\Cliente as Cliente;
 
 class FormRegistro extends Formulario {
 
-    const PATHINFO_EXTENSION = 4;
-
     public function __construct() {
       parent::__construct('formRegistro', ['enctype' => 'multipart/form-data','urlRedireccion' => 'index.php']);    }
     }
-    protected function generaCamposFormulario(&$datos)
-    {
+
+    protected function generaCamposFormulario(&$datos){
         $email = $datos['email'] ?? '';
         $nombre = $datos['nombre'] ?? '';
         $direccion = $datos['direccion'] ?? '';
         $telefono = $datos['telefono'] ?? '';
+        $password = $datos['contraseña'] ?? '';
+
 
         // Se generan los mensajes de error si existen.
         $htmlErroresGlobales = self::generaListaErroresGlobales($this->errores);
@@ -68,8 +68,7 @@ class FormRegistro extends Formulario {
     }
     
 
-    protected function procesaFormulario(&$datos)
-    {
+    protected function procesaFormulario(&$datos){
         $this->errores = [];
 
         $email = trim($datos['email'] ?? '');
@@ -131,8 +130,7 @@ class FormRegistro extends Formulario {
      * @author Yousef Ismaeil Cliprz
      * @See http://php.net/manual/es/function.move-uploaded-file.php#111412
      */
-    private static function check_file_uploaded_name($filename)
-    {
+    private static function check_file_uploaded_name($filename){
         return (bool) ((mb_ereg_match('/^[0-9A-Z-_\.]+$/i', $filename) === 1) ? true : false);
     }
 
@@ -147,8 +145,7 @@ class FormRegistro extends Formulario {
      * @author Sean Vieira
      * @see http://stackoverflow.com/a/2021729
      */
-    private static function sanitize_file_uploaded_name($filename)
-    {
+    private static function sanitize_file_uploaded_name($filename){
         /* Remove anything which isn't a word, whitespace, number
      * or any of the following caracters -_~,;[]().
      * If you don't need to handle multi-byte characters
@@ -169,8 +166,7 @@ class FormRegistro extends Formulario {
      * @author Yousef Ismaeil Cliprz.
      * @See http://php.net/manual/es/function.move-uploaded-file.php#111412
      */
-    private function check_file_uploaded_length($filename)
-    {
+    private function check_file_uploaded_length($filename){
         return (bool) ((mb_strlen($filename, 'UTF-8') < 250) ? true : false);
     }
     

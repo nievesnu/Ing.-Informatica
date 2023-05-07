@@ -1,8 +1,8 @@
 <?php
 
-namespace es\fdi\ucm\abd;
+namespace proyecto_abd;
 
-use es\fdi\ucm\abd\Aplicacion as Aplicacion;
+use proyecto_abd\Aplicacion as Aplicacion;
 use InvalidArgumentException;
 
 class Cliente
@@ -28,7 +28,7 @@ class Cliente
         return $cliente->guarda_interna();
     }
 
-    public function __construct($id_cliente, $nombre, $dirección, $telefono, $email){
+    public function __construct($id_cliente, $nombre, $direccion, $telefono, $email){
         $this->id_cliente = $id_cliente;
         $this->nombre = $nombre;
         $this->direccion = $direccion;
@@ -40,7 +40,7 @@ class Cliente
     public function getId() {
         return $this->id_cliente;
     }
-    public function setId() {
+    public function setId($id_cliente) {
         return $this = $id_cliente;
     }
 
@@ -54,7 +54,7 @@ class Cliente
     public function getPassword() {
         return $this->password;
     }
-    public function setPassword() {
+    public function setPassword($password) {
         return $this = $password;
     }
 
@@ -173,12 +173,12 @@ class Cliente
             $conn = Aplicacion::getInstance()->getConexionBd();
             $query=sprintf("INSERT INTO clientes(ID, Nombre, Dirección, Telefono, Email, Contraseña) 
             VALUES('%s', '%s', '%s', '%s', '%s', '%s', '%s')"
-            , $conn->real_escape_string($this->id_cliente)
-            , $conn->real_escape_string($this->nombre)
-            , $conn->real_escape_string($this->direccion)
-            , $conn->real_escape_string($this->telefono)
-            , $conn->real_escape_string($this->email)
-            , $conn->real_escape_string($this->password));
+           , $conn->real_escape_string($cliente->id_cliente)
+           , $conn->real_escape_string($cliente->nombre)
+           , $conn->real_escape_string($cliente->direccion)
+           , $conn->real_escape_string($cliente->telefono)
+           , $conn->real_escape_string($cliente->email)
+           , $conn->real_escape_string($cliente->password));
             if ( $conn->query($query) ) {
                 $cliente->id = $conn->insert_id;
             } else {
@@ -191,12 +191,12 @@ class Cliente
             $result = false;
             $conn = Aplicacion::getInstance()->getConexionBd();
             $query=sprintf("UPDATE clientes C SET Correo = '%s', Contraseña = '%s', Nombre = '%s', Dirección='%s', Telefono='%s' WHERE C.id=%d"
-            , $conn->real_escape_string($this->id_cliente)
-            , $conn->real_escape_string($this->nombre)
-            , $conn->real_escape_string($this->direccion)
-            , $conn->real_escape_string($this->telefono)
-            , $conn->real_escape_string($this->email)
-            , $conn->real_escape_string($this->password)
+            , $conn->real_escape_string($cliente->id_cliente)
+            , $conn->real_escape_string($cliente->nombre)
+            , $conn->real_escape_string($cliente->direccion)
+            , $conn->real_escape_string($cliente->telefono)
+            , $conn->real_escape_string($cliente->email)
+            , $conn->real_escape_string($cliente->password)
             , $cliente->id
             );
         

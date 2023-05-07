@@ -1,8 +1,11 @@
 <?php
-namespace es\ucm\fdi\abd;
+namespace proyecto_abd;
 /**
  * Clase que mantiene el estado global de la aplicación.
  */
+
+ use Exception;
+
 class Aplicacion
 {
 	private static $instancia;

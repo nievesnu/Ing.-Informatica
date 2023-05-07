@@ -1,10 +1,10 @@
 <?php
 
-namespace es\ucm\fdi\abd;
+namespace proyecto_abd;
 
-use es\ucm\fdi\abd\Aplicacion as Aplicacion;
-use es\ucm\fdi\abd\Formulario as Formulario;
-use es\ucm\fdi\abd\Cliente as Cliente;
+use proyecto_abd\Aplicacion as Aplicacion;
+use proyecto_abd\Formulario as Formulario;
+use proyecto_abd\Cliente as Cliente;
 
 class FormLogin extends Formulario {
 
@@ -63,18 +63,18 @@ class FormLogin extends Formulario {
         }
         
         if (count($this->errores) === 0) {
-            $Cliente = Cliente::login($nombre, $password);
+            $cliente = Cliente::login($nombre, $password);
         
-            if (!$Cliente) {
+            if (!$cliente) {
                 $this->errores[] = "El usuario o el password no coinciden";
             } else {
                 $_SESSION['login'] = true;
-                $_SESSION['nombre'] = $cliente->getNombre();
-                $_SESSION['id_cliente'] = $cliente->getID();
-                $_SESSION['email'] = $cliente->getEmail();
-                $_SESSION['password'] = $cliente->getPassword(); 
-                $_SESSION['telefono'] = $cliente->getTelefono();
-                $_SESSION['direccion'] = $cliente->getDireccion();
+                $_SESSION['nombre'] = $this->getNombre();
+                $_SESSION['id_cliente'] = $this->getID();
+                $_SESSION['email'] = $this->getEmail();
+                $_SESSION['password'] = $this->getPassword(); 
+                $_SESSION['telefono'] = $this->getTelefono();
+                $_SESSION['direccion'] = $this->getDireccion();
             }
         }
     }

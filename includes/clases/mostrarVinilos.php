@@ -1,10 +1,10 @@
 <?php
 
-namespace es\ucm\fdi\abd;
+namespace proyecto_abd;
 
-require_once '../config.php';
-use es\ucm\fdi\abd\Cliente;
-use es\ucm\fdi\abd\Vinilos;
+require_once __DIR__ . '/includes/config.php';
+use proyecto_abd\Cliente;
+use proyecto_abd\Vinilos;
 
 if (isset($_GET["id"])) {
     $vinilo = Vinilos::buscarVinilos($_GET["id"]);

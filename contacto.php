@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html>
   <head>
@@ -73,3 +72,14 @@
   
           <div class="group">
             <input type="submit" class
+            ="button" value="Enviar">
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+  <footer>
+  <p>© 2023 The Wouuus. Todos los derechos reservados.</p>
+  </footer>
+</body>
+</html>

@@ -41,8 +41,8 @@ if(isset($_SESSION['username'])){ // Comprueba si hay una sesión iniciada
             <h2>Productos destacados</h2>
             <ul>
                 
-                <a href="clases/mostrarVinilos.php?id=1" style="display: flex; align-items: center;">
-                    <img id="discos" src="img/id1.jpg" alt="Abbey Road - 'The Beatles'" style="float: left; margin-right: 20px;">
+                <a href="clases/mostrarVinilos.php?id=1" style="display: flex; align-items: center;">  
+                <img id="discos" src="img/id1.jpg" alt="Abbey Road - 'The Beatles'" style="float: left; margin-right: 20px;">
                     <div style="float: left;">
                         <h3>Abbey Road - 'The Beatles'</h3>
                         <div class="precio">

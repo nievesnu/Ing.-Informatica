@@ -1,8 +1,8 @@
 <?php
 
-namespace es\ucm\fdi\abd;
+namespace proyecto_abd;
 
-use es\ucm\fdi\abd\Formulario;
+use proyecto_abd\Formulario;
 
 class FormLogout extends Formulario {
 

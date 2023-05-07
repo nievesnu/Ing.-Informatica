@@ -1,8 +1,8 @@
 <?php
-//require_once __DIR__.'config.php';
-require_once '../config.php';
 
-use FormRegistro as FormRegistro;
+require_once __DIR__ . '/includes/config.php';
+
+use proyecto_abd\FormRegistro as FormRegistro;
 
 $tituloPagina = 'Registro';
 

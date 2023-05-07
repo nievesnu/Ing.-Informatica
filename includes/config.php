@@ -34,10 +34,10 @@ date_default_timezone_set('Europe/Madrid');
 spl_autoload_register(function ($class) {
     
     // project-specific namespace prefix
-    $prefix = 'es\\ucm\\fdi\\abd\\';
+    $prefix = 'proyecto_abd';
     
     // base directory for the namespace prefix
-    $base_dir = __DIR__ . '/clases/';
+    $base_dir = __DIR__ . '/includes/';
     
     // does the class use the namespace prefix?
     $len = strlen($prefix);
@@ -60,7 +60,7 @@ spl_autoload_register(function ($class) {
 });
 
 // Inicializa la aplicación
-$app = es\ucm\fdi\abd\Aplicacion::getInstance();
+$app = proyecto_abd\Aplicacion::getInstance();
 $app->init(array('host'=>BD_HOST, 'bd'=>BD_NAME, 'user'=>BD_USER, 'pass'=>BD_PASS));
 
 /**

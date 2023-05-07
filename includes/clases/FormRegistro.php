@@ -1,14 +1,14 @@
 <?php
-namespace es\ucm\fdi\abd;
+namespace proyecto_abd;
 
-use es\ucm\fdi\abd\Aplicacion as Aplicacion;
-use es\ucm\fdi\abd\Formulario as Formulario;
-use es\ucm\fdi\abd\Cliente as Cliente;
+use proyecto_abd\Aplicacion as Aplicacion;
+use proyecto_abd\Formulario as Formulario;
+use proyecto_abd\Cliente as Cliente;
 
 class FormRegistro extends Formulario {
 
     public function __construct() {
-      parent::__construct('formRegistro', ['enctype' => 'index.php']);    }
+      parent::__construct('formRegistro', ['enctype' => 'index.php']);    
     }
 
     protected function generaCamposFormulario(&$datos){

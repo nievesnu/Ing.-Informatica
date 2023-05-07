@@ -1,7 +1,7 @@
 <?php
-namespace es\ucm\fdi\abd;
+namespace proyecto_abd;
 
-use es\ucm\fdi\abd\Aplicacion as Aplicacion;
+use proyecto_abd\Aplicacion as Aplicacion;
 
 class Vinilo {
   public $id;

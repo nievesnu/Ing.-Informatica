@@ -1,5 +1,5 @@
 <?php
-namespace es\ucm\fdi\abd;
+namespace proyecto_abd;
 
 /**
  * Clase base para la gestión de formularios.

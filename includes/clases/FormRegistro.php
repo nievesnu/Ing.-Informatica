@@ -29,12 +29,7 @@ class FormRegistro extends Formulario {
         <fieldset>
             <legend>Datos para el registro</legend>
             
-            <div>
-                <label for="email">Correo electrónico</label>
-                <input id="email" type="text" name="email" value="$email" />
-                {$erroresCampos['email']}
-            </div>
-
+            
             <div>
                 <label for="nombre">Nombre:</label>
                 <input id="nombre" type="text" name="nombre" value="$nombre" />
@@ -54,6 +49,13 @@ class FormRegistro extends Formulario {
             </div> 
 
             <div>
+                <label for="email">Correo electrónico</label>
+                <input id="email" type="text" name="email" value="$email" />
+                {$erroresCampos['email']}
+            </div>
+
+
+            <div>
                 <label for="password">Password:</label>
                 <input id="password" type="password" name="password" />
                 {$erroresCampos['password']}
@@ -70,12 +72,6 @@ class FormRegistro extends Formulario {
 
     protected function procesaFormulario(&$datos){
         $this->errores = [];
-
-        $email = trim($datos['email'] ?? '');
-        $email = filter_var($email, FILTER_SANITIZE_FULL_SPECIAL_CHARS);
-        if ( ! $email || empty($email) ) {
-            $this->errores['email'] = 'El correo electrónico no puede estar vacío.';
-        }
 
         $nombre = trim($datos['nombre'] ?? '');
         $nombre = filter_var($nombre, FILTER_SANITIZE_FULL_SPECIAL_CHARS);
@@ -95,6 +91,12 @@ class FormRegistro extends Formulario {
             $this->errores['telefono'] = 'El código portal no puede estar vacío.';
         }
 
+        $email = trim($datos['email'] ?? '');
+        $email = filter_var($email, FILTER_SANITIZE_FULL_SPECIAL_CHARS);
+        if ( ! $email || empty($email) ) {
+            $this->errores['email'] = 'El correo electrónico no puede estar vacío.';
+        }
+
         $password = trim($datos['password'] ?? '');
         $password = filter_var($password, FILTER_SANITIZE_FULL_SPECIAL_CHARS);
         if ( ! $password || mb_strlen($password) < 5 ) {
@@ -109,12 +111,12 @@ class FormRegistro extends Formulario {
                 $this->errores[] = "El cliente ya existe";
             }
             else{
-                $cliente = Cliente::crea($email,$nombre,$direccion,$telefono,$password);
+                $cliente = Cliente::crea($nombre, $direccion, $telefono, $email, $password);
     
                 $_SESSION['login']=true;
-                $_SESSION['telefono'] = $cliente->getTelefono();
                 $_SESSION['nombre'] = $cliente->getNombre();
                 $_SESSION['direccion'] = $cliente->getDireccion();
+                $_SESSION['telefono'] = $cliente->getTelefono();
                 $_SESSION['email'] = $cliente->getEmail();
                 
             }

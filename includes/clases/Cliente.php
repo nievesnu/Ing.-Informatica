@@ -22,7 +22,7 @@ class Cliente
         return false;
     }
 
-    public static function crea($email, $nombre, $password, $direccion, $telefono){   
+    public static function crea($nombre, $direccion, $telefono, $email, $password){   
         $id = null;
         $cliente = new Cliente($id, $nombre, $direccion, $telefono, $email, self :: hashPassword($password));
         return $cliente->guarda_interna();
@@ -81,7 +81,7 @@ class Cliente
 
     private function guarda_interna() {
         $conn = Aplicacion::getInstance()->getConexionBd();
-        $query=sprintf("INSERT INTO clientes(id_cliente, Nombre, Direccion, Telefono, Email, password) 
+        $query=sprintf("INSERT INTO clientes(nombre, direccion, telefono, email, password) 
             VALUES('%s', '%s', '%s', '%s', '%s')"
             , $conn->real_escape_string($this->nombre)
             , $conn->real_escape_string($this->direccion)
@@ -90,12 +90,7 @@ class Cliente
             , $conn->real_escape_string($this->password));
         $rs = $conn->query($query);
         if ($rs) {
-            $fila = $rs->fetch_assoc();
-            if ($fila) {
-                $result = new Cliente($fila['id_cliente'], $fila['nombre'],
-                $fila['direccion'], $fila['telefono'], $fila['email'], $fila['password']);
-            }
-            $rs->free();
+            return true;
         }else{
             error_log("Error BD ({$conn->errno}): {$conn->error}");
             file_put_contents("falloBD.txt",$query);

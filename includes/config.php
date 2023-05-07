@@ -1,6 +1,5 @@
 <?php
 
-use Aplicacion;
 
 /**
  * Parámetros de conexión a la BD

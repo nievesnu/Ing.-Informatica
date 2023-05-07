@@ -85,7 +85,7 @@ class Vinilos {
   static function buscarVinilos($id) {
     $result = false;
     $conn = Aplicacion::getInstance()->getConexionBd();
-    $query = "SELECT * FROM vinilos WHERE ID = '$id'";
+    $query = "SELECT * FROM vinilos WHERE id_vinilo = '$id'";
     $rs = $conn->query($query);
     if ($rs) {
       $fila = $rs->fetch_assoc();
@@ -95,6 +95,7 @@ class Vinilos {
       }
       $rs->free();
   } else {
+    file_put_contents("falloBD.txt",$query);
       error_log("Error BD ({$conn->errno}): {$conn->error}");
   }
 

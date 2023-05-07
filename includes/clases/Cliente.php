@@ -23,17 +23,18 @@ class Cliente
     }
 
     public static function crea($email, $nombre, $password, $direccion, $telefono){   
-        $cliente = new Cliente($email, $nombre, self::hashPassword($password), $direccion, $telefono);
+        $id = null;
+        $cliente = new Cliente($id, $nombre, $direccion, $telefono, $email, self :: hashPassword($password));
         return $cliente->guarda_interna();
     }
 
-    public function __construct($id_cliente, $nombre, $direccion, $telefono, $email){
+    public function __construct($id_cliente, $nombre, $direccion, $telefono, $email, $password){
         $this->id_cliente = $id_cliente;
         $this->nombre = $nombre;
         $this->direccion = $direccion;
         $this->telefono = $telefono;
         $this->email = $email;
-        
+        $this->password = $password;
     }
 
     public function getId() {
@@ -80,7 +81,7 @@ class Cliente
 
     private function guarda_interna() {
         $conn = Aplicacion::getInstance()->getConexionBd();
-        $query=sprintf("INSERT INTO clientes(ID, Nombre, Dirección, Telefono, Email, Contraseña) 
+        $query=sprintf("INSERT INTO clientes(id_cliente, Nombre, Direccion, Telefono, Email, password) 
             VALUES('%s', '%s', '%s', '%s', '%s')"
             , $conn->real_escape_string($this->nombre)
             , $conn->real_escape_string($this->direccion)
@@ -91,8 +92,8 @@ class Cliente
         if ($rs) {
             $fila = $rs->fetch_assoc();
             if ($fila) {
-                $result = new Cliente($fila['ID'], $fila['Nombre'],
-                $fila['Dirección'], $fila['Teléfono'], $fila['Correo'], $fila['Password']);
+                $result = new Cliente($fila['id_cliente'], $fila['nombre'],
+                $fila['direccion'], $fila['telefono'], $fila['email'], $fila['password']);
             }
             $rs->free();
         }else{
@@ -118,8 +119,8 @@ class Cliente
         $i = 0;
         if ($rs) {
             foreach ($rs as $fila) {
-                $result[$i] = new Cliente($fila['ID'], $fila['Nombre'],
-                $fila['Dirección'], $fila['Teléfono'], $fila['Correo'], $fila['Password']);
+                $result = new Cliente($fila['id_cliente'], $fila['nombre'],
+                $fila['direccion'], $fila['telefono'], $fila['email'], $fila['password']);
                 $i++;
             }
             $rs->free();
@@ -138,8 +139,8 @@ class Cliente
         if ($rs) {
             $fila = $rs->fetch_assoc();
             if ($fila) {
-                $result = new Cliente($fila['ID'], $fila['Nombre'],
-                $fila['Dirección'], $fila['Teléfono'], $fila['Correo'], $fila['Password']);
+                $result = new Cliente($fila['id_cliente'], $fila['nombre'],
+                $fila['direccion'], $fila['telefono'], $fila['email'], $fila['password']);
             }
             $rs->free();
         } else {
@@ -156,8 +157,8 @@ class Cliente
         if ($rs) {
             $fila = $rs->fetch_assoc();
             if ($fila) {
-                $result = new Cliente($fila['ID'], $fila['Nombre'],
-                $fila['Dirección'], $fila['Teléfono'], $fila['Correo'], $fila['Password']);
+                $result = new Cliente($fila['id_cliente'], $fila['nombre'],
+                $fila['direccion'], $fila['telefono'], $fila['email'], $fila['password']);
             }
             $rs->free();
         } else {
@@ -178,16 +179,15 @@ class Cliente
         {
             $result = false;
             $conn = Aplicacion::getInstance()->getConexionBd();
-            $query=sprintf("INSERT INTO clientes(ID, Nombre, Dirección, Telefono, Email, Contraseña) 
-            VALUES('%s', '%s', '%s', '%s', '%s', '%s', '%s')"
-           , $conn->real_escape_string($cliente->id_cliente)
+            $query=sprintf("INSERT INTO clientes(id_cliente, Nombre, Direccion, Telefono, Email, password) 
+            VALUES('%s', '%s', '%s', '%s', '%s')"
            , $conn->real_escape_string($cliente->nombre)
            , $conn->real_escape_string($cliente->direccion)
            , $conn->real_escape_string($cliente->telefono)
            , $conn->real_escape_string($cliente->email)
            , $conn->real_escape_string($cliente->password));
             if ( $conn->query($query) ) {
-                $cliente->id = $conn->insert_id;
+               $result = true;
             } else {
                 error_log("Error BD ({$conn->errno}): {$conn->error}");
             }
@@ -197,8 +197,7 @@ class Cliente
         {
             $result = false;
             $conn = Aplicacion::getInstance()->getConexionBd();
-            $query=sprintf("UPDATE clientes C SET Correo = '%s', Contraseña = '%s', Nombre = '%s', Dirección='%s', Telefono='%s' WHERE C.id=%d"
-            , $conn->real_escape_string($cliente->id_cliente)
+            $query=sprintf("UPDATE clientes C SET Nombre = '%s', Direccion = '%s', Telefono ='%s', Email ='%s', password = '%s' password WHERE C.id=%d"
             , $conn->real_escape_string($cliente->nombre)
             , $conn->real_escape_string($cliente->direccion)
             , $conn->real_escape_string($cliente->telefono)
@@ -206,7 +205,12 @@ class Cliente
             , $conn->real_escape_string($cliente->password)
             , $cliente->id
             );
-        
+            if ( $conn->query($query) ) {
+                $result = true;
+             } else {
+                 error_log("Error BD ({$conn->errno}): {$conn->error}");
+             }
+             
             return $result;
         }
 

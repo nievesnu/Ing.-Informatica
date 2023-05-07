@@ -3,76 +3,75 @@ session_start(); // Inicia la sesión
 
 if(isset($_SESSION['username'])){ // Comprueba si hay una sesión iniciada
     $username = $_SESSION['username']; // Obtiene el nombre de usuario de la sesión
-    $saludo = "Hola, " . $username . ". <a href='logout.php'>Cerrar sesión</a>"; // Crea el mensaje de saludo con el nombre de usuario y un enlace para cerrar sesión
+    $hola = "Hola, " . $username . ". <a href='logout.php'>Cerrar sesión</a>"; // Crea el mensaje de saludo con el nombre de usuario y un enlace para cerrar sesión
 } else {
-    $saludo = "Usuario desconocido. <a href='login.php'>Iniciar sesión</a>"; // Si no hay una sesión iniciada, muestra un mensaje de bienvenida y un enlace para iniciar sesión
+    $hola = "Usuario desconocido. <a href='login.php'>Iniciar sesión</a>"; // Si no hay una sesión iniciada, muestra un mensaje de bienvenida y un enlace para iniciar sesión
 }
 ?>
 <!DOCTYPE html>
 <html>
 <head>
-<link rel="stylesheet" type="text/css" href="css/estilo.css" />
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<title>Portada</title>
+    <link rel="stylesheet" type="text/css" href="css/estilo.css" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>Portada</title>
 </head>
 <body>
-<div id="contenedor">
-<header>
-	<h1>THE WOUUUS</h1>
-    <img id="logo" src="img/logo.jpg" alt="logo">
-    <style>
+    <div id="contenedor">
+        <header>
+            <img id="logo" src="img/logo.jpg" alt="logo">
+            <h1>THE WOUUUS</h1>
+            <div class="saludo">
+                <?php echo $hola; ?>
+                | <a href="registro.php">Registrarse</a>
+            </div>
+        </header>
 
-    </style>
-	<div class="saludo">
-	<?php echo $saludo; ?> </div>
-</header>
-
-<nav id="sidebarIzq">
-	<h3>Indice</h3>
-	<ul>
-		<li><a href="index.php">Inicio</a></li>
-        <li><a href="contacto.php">Contacto</a></li>
-	</ul>
-</nav>
-
-<main>
-    <h1>Inicio</h1>
-        <section id="destacados">
-            <h2>Productos destacados</h2>
+        <nav id="sidebarIzq">
+            <h3>Indice</h3>
             <ul>
-                
-                <a href="includes/clases/mostrarVinilos.php?id=1" style="display: flex; align-items: center;">  
-                <img id="discos" src="img/id1.jpg" alt="Abbey Road - 'The Beatles'" style="float: left; margin-right: 20px;">
-                    <div style="float: left;">
-                        <h3>Abbey Road - 'The Beatles'</h3>
-                        <div class="precio">
-                            <p>20€</p>
-                        </div>
-                    </div>
-                </a>
-                
-
-                <a href="includes/clases/mostrarVinilos.php?id=2" style="display: flex; align-items: center;">
-                    <img id="discos" src="img/id2.jpg" alt="Agila - 'Extremoduro'" style="float: left; margin-right: 20px;">
-                    <div style="float: left;">
-                        <h3>Agila - 'Extremoduro'</h3>
-                        <div class="precio">
-                            <p>25€</p>
-                        </div>
-                    </div>
-                </a>
-                
-            
-                <a href="includes/clases/mostrarVinilos.php?id=3" style="display: flex; align-items: center;">
-                    <img id="discos" src="img/id3.jpg" alt="BSO High School Musical - 'HSM Cast'" style="float: left; margin-right: 20px;">
-                    <div style="float: left;">
-                       <h3>BSO High School Musical - 'HSM Cast'</h3>
-                        <div class="precio">
-                            <p>17.90€</p>
-                        </div>
-                    </div>
-                </a>                    
-                
+                <li><a href="index.php">Inicio</a></li>
+                <li><a href="contacto.php">Contacto</a></li>
             </ul>
-        </section>
-</main>
+        </nav>
+        <main>
+            <h1>Inicio</h1>
+            <section id="destacados">
+                <h2>Productos destacados</h2>
+                <ul>              
+                    <a href="includes/clases/mostrarVinilos.php?id=1" style="display: flex; align-items: center;">  
+                        <img id="discos" src="img/id1.jpg" alt="Abbey Road - 'The Beatles'" style="float: left; margin-right: 20px;">
+                        
+                        <div style="float: left;">
+                            <h3>Abbey Road - 'The Beatles'</h3>
+                                <div class="precio">
+                                    <p>20€</p>
+                                </div>
+                        </div>
+                    </a>         
+
+                    <a href="includes/clases/mostrarVinilos.php?id=2" style="display: flex; align-items: center;">
+                        <img id="discos" src="img/id2.jpg" alt="Agila - 'Extremoduro'" style="float: left; margin-right: 20px;">
+                        <div style="float: left;">
+                            <h3>Agila - 'Extremoduro'</h3>
+                            <div class="precio">
+                                <p>25€</p>
+                            </div>
+                        </div>
+                    </a>
+                        
+                    
+                    <a href="includes/clases/mostrarVinilos.php?id=3" style="display: flex; align-items: center;">
+                        <img id="discos" src="img/id3.jpg" alt="BSO High School Musical - 'HSM Cast'" style="float: left; margin-right: 20px;">
+                        <div style="float: left;">
+                            <h3>BSO High School Musical - 'HSM Cast'</h3>
+                            <div class="precio">
+                                <p>17.90€</p>
+                            </div>
+                        </div>
+                    </a>                   
+                </ul>
+            </section>
+        </main>
+    </div> <!-- Fin del contenedor -->
+</body>
+</html>

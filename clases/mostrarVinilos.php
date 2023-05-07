@@ -18,7 +18,6 @@ $genero = $vinilo["Genero"];
 $imagen = $vinilo["Imagen"];
 
 $contenidoPrincipal = <<<EOS
-    <div class="formularioValoracion-seccion">Ficha de producto</div>
     <div class="producto">
         <img alt="$descripcion" src="$imagen">
         <h4>$nombre</h4>

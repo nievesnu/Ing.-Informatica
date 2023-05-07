@@ -31,7 +31,7 @@ class Aplicacion
 	 */
 	private $inicializada = false;
 	
-	/**
+	/*
 	 * @var \mysqli Conexión de BD.
 	 */
 	private $conn;

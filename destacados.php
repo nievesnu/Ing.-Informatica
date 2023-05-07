@@ -41,8 +41,8 @@ if(isset($_SESSION['username'])){ // Comprueba si hay una sesión iniciada
             <h2>Productos destacados</h2>
             <ul>
                 
-                <a href="inicio/mostrarVinilos.php" style="display: flex; align-items: center;">
-                    <img id="discos" src="img/beatles.jpg" alt="Abbey Road - 'The Beatles'" style="float: left; margin-right: 20px;">
+                <a href="clases/mostrarVinilos.php?id=1" style="display: flex; align-items: center;">
+                    <img id="discos" src="img/id1.jpg" alt="Abbey Road - 'The Beatles'" style="float: left; margin-right: 20px;">
                     <div style="float: left;">
                         <h3>Abbey Road - 'The Beatles'</h3>
                         <div class="precio">
@@ -52,8 +52,8 @@ if(isset($_SESSION['username'])){ // Comprueba si hay una sesión iniciada
                 </a>
                 
 
-                <a href="inicio/mostrarVinilos.php" style="display: flex; align-items: center;">
-                    <img id="discos" src="img/extremo.jpg" alt="Agila - 'Extremoduro'" style="float: left; margin-right: 20px;">
+                <a href="clases/mostrarVinilos.php?id=2" style="display: flex; align-items: center;">
+                    <img id="discos" src="img/id2.jpg" alt="Agila - 'Extremoduro'" style="float: left; margin-right: 20px;">
                     <div style="float: left;">
                         <h3>Agila - 'Extremoduro'</h3>
                         <div class="precio">
@@ -63,8 +63,8 @@ if(isset($_SESSION['username'])){ // Comprueba si hay una sesión iniciada
                 </a>
                 
             
-                <a href="inicio/mostrarVinilos.php" style="display: flex; align-items: center;">
-                    <img id="discos" src="img/hsm.jpg" alt="BSO High School Musical - 'HSM Cast'" style="float: left; margin-right: 20px;">
+                <a href="clases/mostrarVinilos.php?id=3" style="display: flex; align-items: center;">
+                    <img id="discos" src="img/id3.jpg" alt="BSO High School Musical - 'HSM Cast'" style="float: left; margin-right: 20px;">
                     <div style="float: left;">
                        <h3>BSO High School Musical - 'HSM Cast'</h3>
                         <div class="precio">

@@ -1,5 +1,8 @@
 <?php
-require_once __DIR__."config.php";
+
+//require_once __DIR__.'config.php';
+require_once '../config.php';
+
 use es\ucm\fdi\abd\FormLogin as FormLogin;
 
 $tituloPagina = 'Login';

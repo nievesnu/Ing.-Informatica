@@ -15,7 +15,7 @@ class FormLogin extends Formulario {
     protected function generaCamposFormulario(&$datos)
     {
         // Se reutiliza el nombre de usuario introducido previamente o se deja en blanco
-        $nombreCliente = $datos['nombre'] ?? '';
+        $nombre= $datos['nombre'] ?? '';
 
         // Se generan los mensajes de error si existen.
         $htmlErroresGlobales = self::generaListaErroresGlobales($this->errores);
@@ -48,10 +48,10 @@ class FormLogin extends Formulario {
     {
         $this->errores = [];
 
-        $nombreCliente = trim($datos['nombre'] ?? '');
-        $nombreCliente = filter_var($nombre, FILTER_SANITIZE_FULL_SPECIAL_CHARS);
+        $nombre = trim($datos['nombre'] ?? '');
+        $nombre = filter_var($nombre, FILTER_SANITIZE_FULL_SPECIAL_CHARS);
 
-        if ( ! $nombreCliente || empty($nombre) ) {
+        if ( ! $nombre || empty($nombre) ) {
             $this->errores['nombre'] = 'El nombre de usuario no puede estar vacío';
         }
         

@@ -8,7 +8,7 @@ use es\ucm\fdi\abd\Cliente as Cliente;
 class FormRegistro extends Formulario {
 
     public function __construct() {
-      parent::__construct('formRegistro', ['enctype' => 'multipart/form-data','urlRedireccion' => 'index.php']);    }
+      parent::__construct('formRegistro', ['enctype' => 'index.php']);    }
     }
 
     protected function generaCamposFormulario(&$datos){
@@ -171,6 +171,5 @@ class FormRegistro extends Formulario {
     }
     
 }
-
 
 ?>

@@ -1,7 +1,9 @@
 <?php
 session_start();
-require_once __DIR__.'config.php';
-use es\ucm\fdi\abd\FormuLogout as FormLogout;
+//require_once __DIR__.'config.php';
+require_once '../config.php';
+
+use es\ucm\fdi\abd\FormLogout as FormLogout;
 
 $tituloPagina = "Logout";
 

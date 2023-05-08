@@ -78,8 +78,5 @@
       </div>
     </div>
   </main>
-  <footer>
-  <p>© 2023 The Wouuus. Todos los derechos reservados.</p>
-  </footer>
 </body>
 </html>

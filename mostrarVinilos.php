@@ -27,6 +27,12 @@ $contenidoPrincipal = <<<EOS
         <p>Género: $vinilo->genero</p>
         <p>Precio: $vinilo->valor €</p>
     </div>
+
+    <div>
+        <button>Añadir al carrito</button>
+        <button>Pedir prestado</button>
+    </div>
+
 EOS;
 
 require(__DIR__.'/includes/plantillas/plantilla.php');

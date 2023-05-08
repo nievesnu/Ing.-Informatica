@@ -183,3 +183,24 @@ div.precio {
 .precio {
     text-align: center;
 }
+
+button {
+	background-color: #af7c4c; /* Color de fondo */
+	border: none; /* Quita los bordes */
+	color: white; /* Color del texto */
+	padding: 10px 20px; /* Ajusta el padding (relleno) del botón */
+	text-align: center; /* Centra el texto dentro del botón */
+	text-decoration: none; /* Quita cualquier subrayado de enlace */
+	display: inline-block; /* Establece el botón como un elemento en línea */
+	font-size: 16px; /* Tamaño del texto */
+	margin: 10px 5px; /* Ajusta el margen (espacio) del botón */
+	cursor: pointer; /* Cambia el cursor al pasar por encima del botón */
+	border-radius: 5px; /* Agrega un radio de esquina a los botones */
+	box-shadow: 2px 2px 2px #cf8a8a; /* Agrega una sombra al botón */
+  }
+  
+  /* Estilos para cuando se pasa el cursor por encima del botón */
+  button:hover {
+	background-color: rgb(92, 28, 28);
+  }
+  

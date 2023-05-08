@@ -270,7 +270,7 @@ abstract class Formulario
             <input type="hidden" name="formId" value="{$this->formId}" />
             $htmlCamposFormularios
         </form>
-EOS;
+        EOS;
         return $htmlForm;
     }
 }

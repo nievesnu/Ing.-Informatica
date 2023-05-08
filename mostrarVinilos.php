@@ -3,6 +3,7 @@
 namespace proyecto_abd;
 
 require_once   __DIR__.'/includes/config.php';
+
 use proyecto_abd\Cliente;
 use proyecto_abd\Vinilos;
 
@@ -34,14 +35,9 @@ foreach ($vinilos as $vinilo){
     $html =$html . $datos;
 }
 
-
-
-
 $tituloPagina = 'Catálogo Vinilos';
 
 $contenidoPrincipal = $html;
 
 require(__DIR__.'/includes/plantillas/plantilla.php');
 ?>
-
-

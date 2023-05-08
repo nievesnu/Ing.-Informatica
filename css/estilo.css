@@ -11,6 +11,19 @@ div#contenedor {
 	box-shadow: 0 0 10px rgba(0,0,0,0.2);
 }
 
+form {
+	display: flex;
+	align-items: center;
+  }
+  
+  span {
+	margin-right: 1rem;
+  }
+  
+  select {
+	margin-right: 1rem;
+  }
+
 header {
 	padding: 30px;
 	height: 100px;

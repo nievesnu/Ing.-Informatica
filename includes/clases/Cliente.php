@@ -25,7 +25,7 @@ class Cliente
     public static function crea($nombre, $direccion, $telefono, $email, $password){   
         $id = null;
         $cliente = new Cliente($id, $nombre, $direccion, $telefono, $email, self :: hashPassword($password));
-        return $cliente->guarda_interna();
+        return $cliente->guarda_interna($cliente);
     }
 
     public function __construct($id_cliente, $nombre, $direccion, $telefono, $email, $password){
@@ -79,24 +79,22 @@ class Cliente
         $this->email = $email;
     }
 
-    private function guarda_interna() {
+    private function guarda_interna($cliente) {
         $conn = Aplicacion::getInstance()->getConexionBd();
         $query=sprintf("INSERT INTO clientes(nombre, direccion, telefono, email, password) 
             VALUES('%s', '%s', '%s', '%s', '%s')"
-            , $conn->real_escape_string($this->nombre)
-            , $conn->real_escape_string($this->direccion)
-            , $conn->real_escape_string($this->telefono)
-            , $conn->real_escape_string($this->email)
-            , $conn->real_escape_string($this->password));
-        $rs = $conn->query($query);
-        if ($rs) {
-            return true;
-        }else{
-            error_log("Error BD ({$conn->errno}): {$conn->error}");
-            file_put_contents("falloBD.txt",$query);
-            return false;
-        }
-        $this->id_cliente = $conn->insert_id;
+            , $conn->real_escape_string($cliente->nombre)
+            , $conn->real_escape_string($cliente->direccion)
+            , $conn->real_escape_string($cliente->telefono)
+            , $conn->real_escape_string($cliente->email)
+            , $conn->real_escape_string($cliente->password));
+            if ( $conn->query($query) ) {
+                $cliente->id_cliente = $conn->insert_id;
+                $result = $cliente;
+            } else {    
+                file_put_contents("falloBD.txt",$query);
+                error_log("Error BD ({$conn->errno}): {$conn->error}");
+            }
         return $result;
     }
 
@@ -121,6 +119,7 @@ class Cliente
             $rs->free();
         } else {
             error_log("Error BD ({$conn->errno}): {$conn->error}");
+            file_put_contents("falloBD.txt",$query);
         } 
         return $result;
     }
@@ -140,6 +139,7 @@ class Cliente
             $rs->free();
         } else {
             error_log("Error BD ({$conn->errno}): {$conn->error}");
+            file_put_contents("falloBD.txt",$query);
         }
         return $result;
     }
@@ -163,7 +163,8 @@ class Cliente
     }
 
     public function compruebaPassword($password){
-        return password_verify($password, $this->password);
+        file_put_contents("falloBD.txt",$password);
+        return password_verify($password,$this->password);
     }
 
     private static function hashPassword($password){

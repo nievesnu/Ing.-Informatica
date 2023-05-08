@@ -8,7 +8,7 @@ use proyecto_abd\Cliente as Cliente;
 class FormRegistro extends Formulario {
 
     public function __construct() {
-      parent::__construct('formRegistro', ['enctype' => 'index.php']);    
+      parent::__construct('formRegistro', ['urlRedireccion' => 'index.php']);    
     }
 
     protected function generaCamposFormulario(&$datos){
@@ -16,7 +16,7 @@ class FormRegistro extends Formulario {
         $nombre = $datos['nombre'] ?? '';
         $direccion = $datos['direccion'] ?? '';
         $telefono = $datos['telefono'] ?? '';
-        $password = $datos['contraseña'] ?? '';
+        $password = $datos['password'] ?? '';
 
 
         // Se generan los mensajes de error si existen.
@@ -57,7 +57,7 @@ class FormRegistro extends Formulario {
 
             <div>
                 <label for="password">Password:</label>
-                <input id="password" type="password" name="password" />
+                <input id="password" type="password" name="password" value="$password"/>
                 {$erroresCampos['password']}
             </div>
 
@@ -118,6 +118,8 @@ class FormRegistro extends Formulario {
                 $_SESSION['direccion'] = $cliente->getDireccion();
                 $_SESSION['telefono'] = $cliente->getTelefono();
                 $_SESSION['email'] = $cliente->getEmail();
+                $_SESSION['id_cliente'] = $cliente->getID();
+                $_SESSION['password'] = $cliente->getPassword(); 
                 
             }
         }

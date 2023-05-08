@@ -1,2 +1,1 @@
-INSERT INTO clientes(ID, Nombre, Dirección, Telefono, Email, Contraseña) 
-            VALUES('lemon', 'lemon', 'lemon', 'lemon@lemon.lemon', '$2y$10$B91ubpgODjlWb82KgsfHBOSATvH57gVBsIljsRLnw/G7L6afNHKnC')
+lemon

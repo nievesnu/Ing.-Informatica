@@ -17,14 +17,30 @@ if(isset($_SESSION['username'])){ // Comprueba si hay una sesión iniciada
 </head>
 <body>
     <div id="contenedor">
-        <header>
-            <img id="logo" src="img/logo.jpg" alt="logo">
-            <h1>THE WOUUUS</h1>
-            <div class="saludo">
-                <?php echo $hola; ?>
-                | <a href="registro.php">Registrarse</a>
-            </div>
-        </header>
+    <?php
+      $usuario = "desconocido";
+      $link_login = "login.php";
+      $link_registro = "registro.php";
+      if(isset($_SESSION['nombre'])) {
+        $usuario = $_SESSION['nombre'];
+        $link_login = "logout.php";
+        $link_registro = "#";
+      }
+    ?>
+    <header>
+        <img id="logo" src="img/logo.jpg" alt="The Wouuus">
+        <h1>The Wouuus</h1>
+        <div class="saludo">
+          <?php echo "Usuario " . $usuario . "."; ?>
+          <a href="<?php echo $link_login; ?>">
+            <?php if($usuario == "desconocido") echo "Iniciar sesión"; else echo "Cerrar sesión"; ?>
+          </a>
+          |
+          <a href="<?php echo $link_registro; ?>">
+            <?php if($usuario == "desconocido") echo "Registrarse"; else echo "Editar perfil"; ?>
+          </a>
+        </div>
+    </header>
 
         <nav id="sidebarIzq">
             <h3>Indice</h3>
@@ -38,7 +54,7 @@ if(isset($_SESSION['username'])){ // Comprueba si hay una sesión iniciada
             <section id="destacados">
                 <h2>Productos destacados</h2>
                 <ul>              
-                    <a href="includes/clases/mostrarVinilos.php?id=1" style="display: flex; align-items: center;">  
+                    <a href="mostrarVinilos.php?id=1" style="display: flex; align-items: center;">  
                         <img id="discos" src="img/id1.jpg" alt="Abbey Road - 'The Beatles'" style="float: left; margin-right: 20px;">
                         
                         <div style="float: left;">
@@ -49,7 +65,7 @@ if(isset($_SESSION['username'])){ // Comprueba si hay una sesión iniciada
                         </div>
                     </a>         
 
-                    <a href="includes/clases/mostrarVinilos.php?id=2" style="display: flex; align-items: center;">
+                    <a href="mostrarVinilos.php?id=2" style="display: flex; align-items: center;">
                         <img id="discos" src="img/id2.jpg" alt="Agila - 'Extremoduro'" style="float: left; margin-right: 20px;">
                         <div style="float: left;">
                             <h3>Agila - 'Extremoduro'</h3>
@@ -60,7 +76,7 @@ if(isset($_SESSION['username'])){ // Comprueba si hay una sesión iniciada
                     </a>
                         
                     
-                    <a href="includes/clases/mostrarVinilos.php?id=3" style="display: flex; align-items: center;">
+                    <a href="mostrarVinilos.php?id=3" style="display: flex; align-items: center;">
                         <img id="discos" src="img/id3.jpg" alt="BSO High School Musical - 'HSM Cast'" style="float: left; margin-right: 20px;">
                         <div style="float: left;">
                             <h3>BSO High School Musical - 'HSM Cast'</h3>

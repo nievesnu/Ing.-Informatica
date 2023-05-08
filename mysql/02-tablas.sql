@@ -58,7 +58,7 @@ CREATE TABLE IF NOT EXISTS `clientes` (
   `direccion` varchar(100) COLLATE ucs2_unicode_ci NOT NULL,
   `telefono` varchar(20) COLLATE ucs2_unicode_ci NOT NULL,
   `email` varchar(50) COLLATE ucs2_unicode_ci NOT NULL,
-  `password` varchar(50) COLLATE ucs2_unicode_ci NOT NULL
+  `password` varchar(255) COLLATE ucs2_unicode_ci NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=ucs2 COLLATE=ucs2_unicode_ci;
 
 -- --------------------------------------------------------

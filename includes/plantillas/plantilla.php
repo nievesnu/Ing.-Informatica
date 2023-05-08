@@ -6,13 +6,30 @@
     <link rel="stylesheet" href="css/estilo.css">
 </head>
 <body>
-  <header>
+<?php
+      $usuario = "desconocido";
+      $link_login = "login.php";
+      $link_registro = "registro.php";
+      if(isset($_SESSION['nombre'])) {
+        $usuario = $_SESSION['nombre'];
+        $link_login = "logout.php";
+        $link_registro = "#";
+      }
+    ?>
+    <header>
         <img id="logo" src="img/logo.jpg" alt="The Wouuus">
         <h1>The Wouuus</h1>
         <div class="saludo">
-          Usuario desconocido. <a href="login.php">Iniciar sesión</a> | <a href="registro.php">Registrarse</a>
+          <?php echo "Usuario " . $usuario . "."; ?>
+          <a href="<?php echo $link_login; ?>">
+            <?php if($usuario == "desconocido") echo "Iniciar sesión"; else echo "Cerrar sesión"; ?>
+          </a>
+          |
+          <a href="<?php echo $link_registro; ?>">
+            <?php if($usuario == "desconocido") echo "Registrarse"; else echo "Editar perfil"; ?>
+          </a>
         </div>
-  </header>
+    </header>
   <div id="contenedor">
     <nav id="sidebarIzq">
           <h2>Navegación</h2>

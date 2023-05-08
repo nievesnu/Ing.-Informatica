@@ -22,10 +22,10 @@ $contenidoPrincipal = <<<EOS
         <img alt="$vinilo->descripcion" src="img/id$id.jpg">
         <h4>$vinilo->titulo</h4>
         <h5>$vinilo->artista</h5>
-        <h5>$vinilo->id_genero</h5>
-        <p>$vinilo->descripcion</p>
-        <p>$vinilo->genero</p>
-        <p>$vinilo->valor €</p>
+        <p> ID de Género: $vinilo->id_genero </p>
+        <p> Descripción del vinilo: $vinilo->descripcion</p>
+        <p>Género: $vinilo->genero</p>
+        <p>Precio: $vinilo->valor €</p>
     </div>
 EOS;
 

@@ -56,7 +56,7 @@ nav a:hover {
 
 aside {
 	padding: 10px;
-	float: right;
+	float: left;
 	width: 150px;
 	min-height: 700px;
 	background-color: #fff;
@@ -95,7 +95,7 @@ legend {
 } 
 
 label {
-	text-align: right;
+	text-align: left;
 	margin-right: 0.5em;
 	display: block;
 }
@@ -137,6 +137,53 @@ button {
     padding-right: 15px;
 }
 
-.precio {
+div.producto {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	margin-bottom: 20px;
+	background-color: #fff;
+	box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+	padding: 10px;
+	border-radius: 5px;
+  }
+  
+div.producto img {
+	width: 100%;
+	max-width: 300px;
+	height: auto;
+	margin-bottom: 10px;
+}
+  
+div.producto h4, .producto h5, .producto p {
+	margin: 0;
+	text-align: center;
+}
+  
+div.producto h4 {
+	font-size: 24px;
+	margin-bottom: 5px;
+}
+  
+div.producto h5 {
+	font-size: 18px;
+	font-style: italic;
+	margin-bottom: 5px;
+}
+  
+div.producto p {
+	font-size: 16px;
+	line-height: 1.5;
+	margin-bottom: 10px;
+}
+  
+div.producto p:last-of-type {
+	font-size: 18px;
+	font-weight: bold;
+	color: rgb(92, 28, 28);
+}
+  
+
+div.precio {
     text-align: center;
 }

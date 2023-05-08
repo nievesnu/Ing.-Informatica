@@ -50,7 +50,7 @@ if(isset($_SESSION['username'])){ // Comprueba si hay una sesión iniciada
             </ul>
         </nav>
         <main>
-            <h1>Inicio</h1>
+            <h1>Catálogo</h1>
             <section id="destacados">
                 <h2>Productos destacados</h2>
                 <ul>              

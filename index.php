@@ -10,7 +10,7 @@
       <img id="logo" src="img/logo.jpg" alt="The Wouuus">
       <h1>The Wouuus</h1>
       <div class="saludo">
-        Usuario desconocido. <a href="login.html">Iniciar sesión</a> | <a href="registro.php">Registrarse</a>
+        Usuario desconocido. <a href="login.php">Iniciar sesión</a> | <a href="registro.php">Registrarse</a>
       </div>
     </header>
     <div id="contenedor">

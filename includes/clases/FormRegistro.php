@@ -1,23 +1,23 @@
 <?php
-namespace es\ucm\fdi\abd;
+namespace proyecto_abd;
 
-use es\ucm\fdi\abd\Aplicacion as Aplicacion;
-use es\ucm\fdi\abd\Formulario as Formulario;
-use es\ucm\fdi\abd\Cliente as Cliente;
+use proyecto_abd\Aplicacion as Aplicacion;
+use proyecto_abd\Formulario as Formulario;
+use proyecto_abd\Cliente as Cliente;
 
 class FormRegistro extends Formulario {
 
-    const PATHINFO_EXTENSION = 4;
-
     public function __construct() {
-      parent::__construct('formRegistro', ['enctype' => 'multipart/form-data','urlRedireccion' => 'index.php']);    }
+      parent::__construct('formRegistro', ['urlRedireccion' => 'index.php']);    
     }
-    protected function generaCamposFormulario(&$datos)
-    {
+
+    protected function generaCamposFormulario(&$datos){
         $email = $datos['email'] ?? '';
         $nombre = $datos['nombre'] ?? '';
         $direccion = $datos['direccion'] ?? '';
         $telefono = $datos['telefono'] ?? '';
+        $password = $datos['password'] ?? '';
+
 
         // Se generan los mensajes de error si existen.
         $htmlErroresGlobales = self::generaListaErroresGlobales($this->errores);
@@ -29,12 +29,7 @@ class FormRegistro extends Formulario {
         <fieldset>
             <legend>Datos para el registro</legend>
             
-            <div>
-                <label for="email">Correo electrónico</label>
-                <input id="email" type="text" name="email" value="$email" />
-                {$erroresCampos['email']}
-            </div>
-
+            
             <div>
                 <label for="nombre">Nombre:</label>
                 <input id="nombre" type="text" name="nombre" value="$nombre" />
@@ -54,8 +49,15 @@ class FormRegistro extends Formulario {
             </div> 
 
             <div>
+                <label for="email">Correo: </label>
+                <input id="email" type="text" name="email" value="$email" />
+                {$erroresCampos['email']}
+            </div>
+
+
+            <div>
                 <label for="password">Password:</label>
-                <input id="password" type="password" name="password" />
+                <input id="password" type="password" name="password" value="$password"/>
                 {$erroresCampos['password']}
             </div>
 
@@ -68,15 +70,8 @@ class FormRegistro extends Formulario {
     }
     
 
-    protected function procesaFormulario(&$datos)
-    {
+    protected function procesaFormulario(&$datos){
         $this->errores = [];
-
-        $email = trim($datos['email'] ?? '');
-        $email = filter_var($email, FILTER_SANITIZE_FULL_SPECIAL_CHARS);
-        if ( ! $email || empty($email) ) {
-            $this->errores['email'] = 'El correo electrónico no puede estar vacío.';
-        }
 
         $nombre = trim($datos['nombre'] ?? '');
         $nombre = filter_var($nombre, FILTER_SANITIZE_FULL_SPECIAL_CHARS);
@@ -96,6 +91,12 @@ class FormRegistro extends Formulario {
             $this->errores['telefono'] = 'El código portal no puede estar vacío.';
         }
 
+        $email = trim($datos['email'] ?? '');
+        $email = filter_var($email, FILTER_SANITIZE_FULL_SPECIAL_CHARS);
+        if ( ! $email || empty($email) ) {
+            $this->errores['email'] = 'El correo electrónico no puede estar vacío.';
+        }
+
         $password = trim($datos['password'] ?? '');
         $password = filter_var($password, FILTER_SANITIZE_FULL_SPECIAL_CHARS);
         if ( ! $password || mb_strlen($password) < 5 ) {
@@ -105,18 +106,20 @@ class FormRegistro extends Formulario {
 
         if (count($this->errores) === 0) {
 
-            $cliente = Cliente::buscaCliente($nombre);
+            $cliente = Cliente::buscaClienteporNombre($nombre);
             if($cliente){
                 $this->errores[] = "El cliente ya existe";
             }
             else{
-                $cliente = Cliente::crea($email,$nombre,$direccion,$telefono,$password);
+                $cliente = Cliente::crea($nombre, $direccion, $telefono, $email, $password);
     
                 $_SESSION['login']=true;
-                $_SESSION['telefono'] = $cliente->getTelefono();
                 $_SESSION['nombre'] = $cliente->getNombre();
                 $_SESSION['direccion'] = $cliente->getDireccion();
+                $_SESSION['telefono'] = $cliente->getTelefono();
                 $_SESSION['email'] = $cliente->getEmail();
+                $_SESSION['id_cliente'] = $cliente->getID();
+                $_SESSION['password'] = $cliente->getPassword(); 
                 
             }
         }
@@ -131,8 +134,7 @@ class FormRegistro extends Formulario {
      * @author Yousef Ismaeil Cliprz
      * @See http://php.net/manual/es/function.move-uploaded-file.php#111412
      */
-    private static function check_file_uploaded_name($filename)
-    {
+    private static function check_file_uploaded_name($filename){
         return (bool) ((mb_ereg_match('/^[0-9A-Z-_\.]+$/i', $filename) === 1) ? true : false);
     }
 
@@ -147,8 +149,7 @@ class FormRegistro extends Formulario {
      * @author Sean Vieira
      * @see http://stackoverflow.com/a/2021729
      */
-    private static function sanitize_file_uploaded_name($filename)
-    {
+    private static function sanitize_file_uploaded_name($filename){
         /* Remove anything which isn't a word, whitespace, number
      * or any of the following caracters -_~,;[]().
      * If you don't need to handle multi-byte characters
@@ -169,12 +170,10 @@ class FormRegistro extends Formulario {
      * @author Yousef Ismaeil Cliprz.
      * @See http://php.net/manual/es/function.move-uploaded-file.php#111412
      */
-    private function check_file_uploaded_length($filename)
-    {
+    private function check_file_uploaded_length($filename){
         return (bool) ((mb_strlen($filename, 'UTF-8') < 250) ? true : false);
     }
     
 }
-
 
 ?>

@@ -1,6 +1,5 @@
 <?php
 
-use Aplicacion;
 
 /**
  * Parámetros de conexión a la BD
@@ -14,9 +13,9 @@ define('BD_PASS', 'the_Wouuus');
  * Parámetros de configuración utilizados para generar las URLs y las rutas a ficheros en la aplicación
  */
 define('RAIZ_APP', __DIR__);
-define('RUTA_APP', '/produccion'); /// cambiar a donde esta la app
+define('RUTA_APP', ''); /// cambiar a donde esta la app
 define('RUTA_IMGS', RUTA_APP.'/img');
-define('RUTA_CSS', RUTA_APP.'/css');
+define('RUTA_CSS', RUTA_APP.'css');
 define('RUTA_JS', RUTA_APP.'/js');
 
 /**
@@ -34,10 +33,10 @@ date_default_timezone_set('Europe/Madrid');
 spl_autoload_register(function ($class) {
     
     // project-specific namespace prefix
-    $prefix = 'es\\ucm\\fdi\\abd\\';
+    $prefix = 'proyecto_abd\\';
     
     // base directory for the namespace prefix
-    $base_dir = __DIR__ . '/clases/';
+    $base_dir = implode(DIRECTORY_SEPARATOR, [__DIR__, 'clases', '']);
     
     // does the class use the namespace prefix?
     $len = strlen($prefix);
@@ -60,7 +59,7 @@ spl_autoload_register(function ($class) {
 });
 
 // Inicializa la aplicación
-$app = es\ucm\fdi\abd\Aplicacion::getInstance();
+$app = proyecto_abd\Aplicacion::getInstance();
 $app->init(array('host'=>BD_HOST, 'bd'=>BD_NAME, 'user'=>BD_USER, 'pass'=>BD_PASS));
 
 /**

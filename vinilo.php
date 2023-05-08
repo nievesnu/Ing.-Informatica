@@ -1,18 +1,21 @@
 <?php
-require_once 'config.php';
-use es\ucm\fdi\abd\Vinilo;
+
+require_once __DIR__ . '/includes/config.php';
+
+use proyecto_abd\Vinilos;
 
 $tituloPagina = "Vista de Vinilos";
 
-$vinilo = Vinilo::mostrarInformacion($_REQUEST["id"]);
+$vinilo = Vinilos::buscarVinilos($_GET["id"]);
+
 if ($vinilo != null) {
     $id = $vinilo->getId();
-    $titulo = $vinilo->getTitulo();
-    $artista = $vinilo->getartista();
-    $genero = $vinilo->getGenerp();
-    $id_genero = $vinilo->getID_genero();
-    $descripcion = $vinilo->getDescripcion();
-    $precio = $vinilo->getValor();
+    $titulo = $this->getTitulo();
+    $artista = $this->getartista();
+    $genero = $this->getGenerp();
+    $id_genero = $this->getID_genero();
+    $descripcion = $this->getDescripcion();
+    $precio = $this->getValor();
 
     $contenidoPrincipal = <<<EOF
     <div class="producto">
@@ -36,3 +39,8 @@ if ($vinilo != null) {
         <p>Ha ocurrido un problema y no le podemos mostrar la información del producto</p>
     EOF;
 }
+
+
+require('/includes/plantillas/plantilla.php');
+
+?>

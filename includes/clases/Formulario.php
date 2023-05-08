@@ -1,5 +1,5 @@
 <?php
-namespace es\ucm\fdi\abd;
+namespace proyecto_abd;
 
 /**
  * Clase base para la gestión de formularios.
@@ -270,7 +270,7 @@ abstract class Formulario
             <input type="hidden" name="formId" value="{$this->formId}" />
             $htmlCamposFormularios
         </form>
-EOS;
+        EOS;
         return $htmlForm;
     }
 }

@@ -1,10 +1,10 @@
 <?php
 
-namespace es\ucm\fdi\abd;
+namespace proyecto_abd;
 
-use es\ucm\fdi\abd\Aplicacion as Aplicacion;
-use es\ucm\fdi\abd\Formulario as Formulario;
-use es\ucm\fdi\abd\Cliente as Cliente;
+use proyecto_abd\Aplicacion as Aplicacion;
+use proyecto_abd\Formulario as Formulario;
+use proyecto_abd\Cliente as Cliente;
 
 class FormLogin extends Formulario {
 
@@ -15,7 +15,7 @@ class FormLogin extends Formulario {
     protected function generaCamposFormulario(&$datos)
     {
         // Se reutiliza el nombre de usuario introducido previamente o se deja en blanco
-        $nombreCliente = $datos['nombreCliente'] ?? '';
+        $nombre= $datos['nombre'] ?? '';
 
         // Se generan los mensajes de error si existen.
         $htmlErroresGlobales = self::generaListaErroresGlobales($this->errores);
@@ -27,7 +27,7 @@ class FormLogin extends Formulario {
         <fieldset>
             <legend>Usuario y contraseña</legend>
             <div>
-                <label for="nombre">Nombre de usuario:</label>
+                <label for="nombre">Usuario:</label>
                 <input id="nombre" type="text" name="nombre" value="$nombre" />
                 {$erroresCampos['nombre']}
             </div>
@@ -47,27 +47,28 @@ class FormLogin extends Formulario {
     protected function procesaFormulario(&$datos)
     {
         $this->errores = [];
-
-        $nombreCliente = trim($datos['nombre'] ?? '');
-        $nombreCliente = filter_var($nombre, FILTER_SANITIZE_FULL_SPECIAL_CHARS);
-
-        if ( ! $nombreCliente || empty($nombre) ) {
+    
+        $nombre = trim($datos['nombre'] ?? '');
+        $nombre = filter_var($nombre, FILTER_SANITIZE_FULL_SPECIAL_CHARS);
+    
+        if (empty($nombre)) {
             $this->errores['nombre'] = 'El nombre de usuario no puede estar vacío';
         }
-        
+    
         $password = trim($datos['password'] ?? '');
         $password = filter_var($password, FILTER_SANITIZE_FULL_SPECIAL_CHARS);
-
-        if ( ! $password || empty($password) ) {
+    
+        if (empty($password)) {
             $this->errores['password'] = 'La contraseña no puede estar vacía.';
         }
-        
+    
         if (count($this->errores) === 0) {
-            $Cliente = Cliente::login($nombre, $password);
-        
-            if (!$Cliente) {
-                $this->errores[] = "El usuario o el password no coinciden";
+            $cliente = Cliente::login($nombre, $password);
+    
+            if (!$cliente) {
+                $this->errores[] = "El usuario o la contraseña son incorrectos.";
             } else {
+                session_start();
                 $_SESSION['login'] = true;
                 $_SESSION['nombre'] = $cliente->getNombre();
                 $_SESSION['id_cliente'] = $cliente->getID();
@@ -78,4 +79,5 @@ class FormLogin extends Formulario {
             }
         }
     }
+    
 }

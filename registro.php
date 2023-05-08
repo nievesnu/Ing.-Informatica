@@ -1,6 +1,8 @@
 <?php
-require_once 'includes/config.php';
-use FormRegistro as FormRegistro;
+
+require_once __DIR__ . '/includes/config.php';
+
+use proyecto_abd\FormRegistro as FormRegistro;
 
 $tituloPagina = 'Registro';
 
@@ -12,4 +14,5 @@ $contenidoPrincipal=<<<EOS
     $htmlForm;
 EOS;
 
+require(__DIR__ .'/includes/plantillas/plantilla.php');
 ?>

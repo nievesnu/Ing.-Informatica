@@ -6,28 +6,40 @@ require_once   __DIR__.'/includes/config.php';
 use proyecto_abd\Cliente;
 use proyecto_abd\Vinilos;
 
-if (isset($_GET["id"])) {
-    $id = $_GET["id"];
-    $vinilo = Vinilos::buscarVinilos($id);
-} else {
-    // Si la ID no está definida, puedes mostrar un mensaje de error o redirigir al usuario a otra página.
+if (!(isset($_GET["filtro"]) &&  isset($_GET['contenido']))) {
     header("Location: error.php");
     exit();
 }
 
-$tituloPagina = 'Catálogo Vinilos';
+$vinilos = [];
+$filtro = $_GET['filtro'];
+$contenido = $_GET['contenido'];
 
-$contenidoPrincipal = <<<EOS
-    <div class="producto">
-        <img alt="$vinilo->descripcion" src="img/id$id.jpg">
+$html = "";
+
+$vinilos = Vinilos :: buscarVariosVinilos($filtro, $contenido);
+
+foreach ($vinilos as $vinilo){
+    $datos =  <<<EOS
+        <div class="producto">
+        <img alt="$vinilo->descripcion" src="img/id$vinilo->id.jpg">
         <h4>$vinilo->titulo</h4>
         <h5>$vinilo->artista</h5>
         <h5>$vinilo->id_genero</h5>
         <p>$vinilo->descripcion</p>
         <p>$vinilo->genero</p>
         <p>$vinilo->valor €</p>
-    </div>
-EOS;
+        </div>
+    EOS;
+    $html =$html . $datos;
+}
+
+
+
+
+$tituloPagina = 'Catálogo Vinilos';
+
+$contenidoPrincipal = $html;
 
 require(__DIR__.'/includes/plantillas/plantilla.php');
 ?>

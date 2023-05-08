@@ -65,6 +65,26 @@ class Vinilos {
     $result = Vinilos::eliminar($id);
   }
 
+  public static function buscarVariosVinilos($filtro, $contenido){
+    $conn = Aplicacion::getInstance()->getConexionBd();
+    $query = "SELECT * FROM vinilos WHERE $filtro = '$contenido'";
+    $rs = $conn->query($query);
+    $result = array();
+
+    if ($rs) {
+      while ($fila = $rs->fetch_assoc()) {
+          $result[] = new Vinilos($fila['id_vinilo'], $fila['titulo'], $fila['artista'], $fila['anio_lanzamiento'], $fila['genero'], $fila['id_genero'], $fila['descripcion'], $fila['valor']);
+      }
+      $rs->free();
+    }
+    else {
+      file_put_contents("falloBD.txt",$query);
+      error_log("Error BD ({$conn->errno}): {$conn->error}");
+    } 
+
+    return $result;
+  }
+
   private static function eliminar($id) {
     $result = false;
     $conn = Aplicacion::getInstance()->getConexionBd();

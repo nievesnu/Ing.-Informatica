@@ -3,7 +3,7 @@ import socket
 import time
 
 
-def dns_check(domain):
+def dns_check(domain): #add more dns record types such as CNAME SRV...
     try:
         print(f"\nIniciando diagnóstico DNS para: {domain}\n")
 
@@ -13,7 +13,7 @@ def dns_check(domain):
         end = time.time()
         response_time = round((end - start) * 1000, 2)
 
-        ips = [ip.address for ip in answers]
+        ips = [ip.address for ip in answers] #handle from here potential exceptions for unexpected answer formats
         print(f"Direcciones IP (A): {ips}")
         print(f"Tiempo de respuesta: {response_time} ms")
 
@@ -55,7 +55,7 @@ def dns_check(domain):
 
         # Comparar IP con socket
         try:
-            socket_ips = socket.gethostbyname_ex(domain)[2]
+            socket_ips = socket.gethostbyname_ex(domain)[2] #good practice to log discrepancies between DNS and SOCKET resolutions for debugging
             if set(ips) != set(socket_ips):
                 print(f"¡Advertencia! Discrepancia entre DNS y socket: {socket_ips}")
         except socket.gaierror:
@@ -73,5 +73,5 @@ def dns_check(domain):
         print(f"Error inesperado: {e}")
 
 
-domain = input("Ingrese el dominio a verificar (por ejemplo, example.com): ")
+domain = input("Ingrese el dominio a verificar (por ejemplo, example.com): ") #consider validating the domain input to avoid invalid domain names
 dns_check(domain)

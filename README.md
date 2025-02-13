@@ -1,5 +1,8 @@
 # DAIMOS TOOL
 ## progam.py
+
+@añadir donde se pone en marcha este programa y donde se ejecuta y como + dependencias como requirements.txt
+
 ### DNS
 Se verificará:
 - Resolución correcta del dominio.

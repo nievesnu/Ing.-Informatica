@@ -4,19 +4,29 @@ import requests
 import socket
 import datetime
 
+
+import concurrent.futures #Run multiple commands in parallel
+import getpass #Securely take passwords and avoid showing them in the terminal.
+
+
 # Función para guardar logs en archivo
 def save_log(data):
     timestamp = datetime.datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
     filename = f"router_security_{timestamp}.log"
     with open(filename, "w", encoding="utf-8") as file:
         file.write(data)
-    print(f"[✔] Configuración guardada en: {filename}")
+    print(f"[✔] Configuration saved in: {filename}")
 
 # Función para probar conexión a un puerto
 def check_port(ip, port):
     with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
         sock.settimeout(2)
         return sock.connect_ex((ip, port)) == 0
+        
+# Función para ejecutar comando SSH en paralelo
+def run_ssh_command(client, cmd):
+    stdin, stdout, stderr = client.exec_command(cmd)
+    return stdout.read().decode()
 
 # Función para obtener configuración por SSH
 def get_config_ssh(ip, username, password):
@@ -49,16 +59,33 @@ def get_config_ssh(ip, username, password):
 
         log_data = f"! Router Security Report\n! IP: {ip}\n! Fecha: {datetime.datetime.now()}\n\n"
 
-        for key, cmd in commands.items():
-            stdin, stdout, stderr = client.exec_command(cmd)
-            output = stdout.read().decode()
+        with concurrent.futures.ThreadPoolExecutor() as executor:
+            results = executor.map(lambda cmd: run_ssh_command(client, cmd), commands.values())
+
+        for key, output in zip(commands.keys(), results):
             log_data += f"! {key.upper()}:\n{output}\n\n"
 
         client.close()
         save_log(log_data)
+    except paramiko.AuthenticationException:
+        print("[✖] Authentication failed. Check credentials.")
+    except paramiko.SSHException:
+        print("[✖] SSH connection error. Ensure SSH is enabled on the router.")
+    except socket.timeout:
+        print("[✖] Connection timed out. Check IP and network connectivity.")
     except Exception as e:
-        print(f"[✖] Error SSH: {e}")
-
+        print(f"[✖] SSH Error: {e}")
+        
+# Función para leer el output dinamiucamente de Telnet
+def read_telnet_output(tn):
+    output = ""
+    while True:
+        data = tn.read_very_eager().decode("ascii")
+        if not data:
+            break
+        output += data
+    return output
+    
 # Función para obtener configuración por Telnet
 def get_config_telnet(ip, username, password):
     try:
@@ -94,7 +121,7 @@ def get_config_telnet(ip, username, password):
 
         for cmd in commands:
             tn.write(cmd.encode("ascii") + b"\n")
-            output = tn.read_until(b"#").decode("ascii")
+            output = read_telnet_output(tn)
             log_data += f"! {cmd.upper()}:\n{output}\n\n"
 
         tn.write(b"exit\n")
@@ -110,25 +137,25 @@ def get_config_api(ip, username, password):
         if response.status_code == 200:
             save_log(response.text)
         else:
-            print(f"[✖] Error API: Código {response.status_code}")
+            print(f"[✖] API Error: Status Code {response.status_code}")
     except Exception as e:
-        print(f"[✖] Error API: {e}")
+        print(f"[✖] API Error: {e}")
 
 # === Inicio del programa ===
 print("🔹 Router Security Config Extractor 🔹")
-router_ip = input("Ingrese la IP del router: ")
-router_user = input("Ingrese el usuario: ")
-router_pass = input("Ingrese la contraseña: ")
+router_ip = input("Enter the router IP: ")
+router_user = input("Enter the username: ")
+router_pass = getpass.getpass("Enter the password: ")
 
 # Detectar protocolo disponible
 if check_port(router_ip, 22):
-    print("[✔] SSH disponible. Conectando...")
+    print("[✔] SSH available. Connecting...")
     get_config_ssh(router_ip, router_user, router_pass)
 elif check_port(router_ip, 23):
-    print("[✔] Telnet disponible. Conectando...")
+    print("[✔] Telnet available. Connecting...")
     get_config_telnet(router_ip, router_user, router_pass)
 elif check_port(router_ip, 443):
-    print("[✔] API REST disponible. Conectando...")
+    print("[✔] API REST available. Connecting...")
     get_config_api(router_ip, router_user, router_pass)
 else:
-    print("[✖] No se pudo conectar al router. Verifique los puertos y credenciales.")
+    print("[✖] Unable to connect to the router. Check ports and credentials.")

@@ -1,0 +1,3 @@
+the max attempts that can be set on the router for SSH conection are 5
+the ssh version can't be modified
+the ssh session can't extend its duration over 120 secs (Cannot be unlimited)

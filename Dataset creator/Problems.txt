@@ -1,3 +1,7 @@
 the max attempts that can be set on the router for SSH conection are 5
 the ssh version can't be modified
 the ssh session can't extend its duration over 120 secs (Cannot be unlimited)
+can't execute this safe command: "ip domain-name example.com" in connfig terminal
+can't execute this safe command: "ip cef" in connfig terminal
+
+snmp-server location DataCenter1 doesn't let change it

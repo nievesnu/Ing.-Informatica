@@ -167,31 +167,35 @@ Priorizar:
 - Resultado:
 ```
 
----
-
 ## Checklist de TADs y Costes
 
-### Estructuras Básicas
+### Tipos lineales
 
-**Lista**
+### Vector
+- Acceso: **O(1)**
+- Inserción / borrado: **O(n)**
 
-* [ ] Inserción
-* [ ] Borrado
-* [ ] Acceso
-* Coste: O(1) / O(n)
+### Lista enlazada simple
+- Inserción: **O(1)**
+- Acceso: **O(n)**
 
-**Pila (Stack)**
+### Lista enlazada doble / circular
+- Inserción: **O(1)** (con referencia al nodo)
+- Acceso: **O(n)**
+- Permite recorridos en ambos sentidos (doble)
 
-* [ ] push
-* [ ] pop
-* [ ] top
-* Coste: O(1)
+### Pila (Stack)
+- `push`: **O(1)**
+- `pop`: **O(1)**
+- `top`: **O(1)**
 
-**Cola (Queue)**
+### Cola (Queue)
+- `enqueue`: **O(1)**
+- `dequeue`: **O(1)**
 
-* [ ] enqueue
-* [ ] dequeue
-* Coste: O(1)
+### Cola doble (Deque)
+- Inserción por ambos extremos: **O(1)**
+- Eliminación por ambos extremos: **O(1)**
 
 ---
 
@@ -201,7 +205,7 @@ Priorizar:
 
 * [ ] Inserción
 * [ ] Búsqueda
-* [ ] Recorridos
+* [ ] Recorridos (pre/in/post)
 * Coste: O(n)
 
 **Árbol binario de búsqueda (BST)**
@@ -212,21 +216,20 @@ Priorizar:
 
 ---
 
-### Tablas Hash
+### Diccionarios
+
+* [ ] Árboles
+* [ ] Tablas hash
+* Coste: O(V + E)
+
+---
+
+### Hash
 
 * [ ] Inserción
 * [ ] Búsqueda
 * [ ] Gestión de colisiones
 * Coste medio: O(1)
-
----
-
-### Grafos
-
-* [ ] Representación (lista / matriz)
-* [ ] BFS
-* [ ] DFS
-* Coste: O(V + E)
 
 ---
 

@@ -2,13 +2,6 @@
 
 **Periodo:** 19/01 → 20/05
 
-## Horario de Clases
-
-* **Lunes:** 14:00 – 16:00 → Teoría, test y problemas
-* **Martes:** 15:00 – 16:00 → Laboratorio (problemas tipo examen)
-
----
-
 ## Objetivo General
 
 * Estudiar la teoría **antes de clase**
@@ -20,6 +13,13 @@
   * ≥ 3.5/7 en el examen final
   * Máximo aprovechamiento de los 3 puntos de evaluación continua
   * +0.5 puntos por asistencia y participación
+
+---
+
+## Horario de Clases
+
+* **Lunes:** 14:00 – 16:00 → Teoría, test y problemas
+* **Martes:** 15:00 – 16:00 → Laboratorio (problemas tipo examen)
 
 ---
 
@@ -167,35 +167,31 @@ Priorizar:
 - Resultado:
 ```
 
+---
+
 ## Checklist de TADs y Costes
 
-### Tipos lineales
+### Estructuras Básicas
 
-### Vector
-- Acceso: **O(1)**
-- Inserción / borrado: **O(n)**
+**Lista**
 
-### Lista enlazada simple
-- Inserción: **O(1)**
-- Acceso: **O(n)**
+* [ ] Inserción
+* [ ] Borrado
+* [ ] Acceso
+* Coste: O(1) / O(n)
 
-### Lista enlazada doble / circular
-- Inserción: **O(1)** (con referencia al nodo)
-- Acceso: **O(n)**
-- Permite recorridos en ambos sentidos (doble)
+**Pila (Stack)**
 
-### Pila (Stack)
-- `push`: **O(1)**
-- `pop`: **O(1)**
-- `top`: **O(1)**
+* [ ] push
+* [ ] pop
+* [ ] top
+* Coste: O(1)
 
-### Cola (Queue)
-- `enqueue`: **O(1)**
-- `dequeue`: **O(1)**
+**Cola (Queue)**
 
-### Cola doble (Deque)
-- Inserción por ambos extremos: **O(1)**
-- Eliminación por ambos extremos: **O(1)**
+* [ ] enqueue
+* [ ] dequeue
+* Coste: O(1)
 
 ---
 
@@ -205,7 +201,7 @@ Priorizar:
 
 * [ ] Inserción
 * [ ] Búsqueda
-* [ ] Recorridos (pre/in/post)
+* [ ] Recorridos
 * Coste: O(n)
 
 **Árbol binario de búsqueda (BST)**
@@ -216,20 +212,21 @@ Priorizar:
 
 ---
 
-### Diccionarios
-
-* [ ] Árboles
-* [ ] Tablas hash
-* Coste: O(V + E)
-
----
-
-### Hash
+### Tablas Hash
 
 * [ ] Inserción
 * [ ] Búsqueda
 * [ ] Gestión de colisiones
 * Coste medio: O(1)
+
+---
+
+### Grafos
+
+* [ ] Representación (lista / matriz)
+* [ ] BFS
+* [ ] DFS
+* Coste: O(V + E)
 
 ---
 

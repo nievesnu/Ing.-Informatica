@@ -130,12 +130,16 @@ bool es_completo(const BinTree<T> &t){
 
 template<typename T>
 // Implementa las funciones recursivas que sean necesarias
+
+//hacer un pair con <enum [N, C, S] de char, altura>
+
 bool semicompleto(const BinTree<T> &t){
+
+  
 
   if (t.empty()) return false; //si es vacio no es semi pq es completo
   int max_nivel = 0;
   int cur_nivel = 0;
-  if(!es_completo(t) || !semicompleto(t)) return false;
   if (t.left().empty() && t.right().empty()) 
   cur_nivel++; 
   else(){

@@ -11,10 +11,7 @@
 
 #ifndef __UTILS_H
 #define __UTILS_H
-#include <iostream>
-#include <fstream>
-#include <cassert>
-#include <cmath>
+
 /*
  * Funciones de utilidad para el ejemplo presentado en
  * la introducción a los TADs.

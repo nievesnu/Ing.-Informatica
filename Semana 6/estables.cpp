@@ -103,25 +103,17 @@ using namespace std;
 
 template <class T>
 pair<bool,int> estable_aux(const BinTree<T> &t){ // (estable, altura)
-    if (t.empty()) return {true, 0};
+  if (t.empty()) return {true, 0};
 
-    auto izq = estableAux(tree.left());
-    auto der = estableAux(tree.right());
+  auto izq = estable_aux(t.left());
+  auto der = estable_aux(t.right());
 
-    int altura = 1 + max(izq.second, der.second);
-    if (abs(izq.second - der.second) > 1) return {false,  altura}; //si no es equilibrado chau
+  int altura = 1 + max(izq.second, der.second);
+  if (!izq.first || !der.first || abs(izq.second - der.second) > 1) return {false,  altura}; //si no es equilibrado chau
 
-    bool estable = izq.first && der.first; //condicion estabilidad
+  bool estable = (izq.second == der.second) || (izq.second == 0) || (der.second == 0);
 
-    if (abs(izq.second - der.second) == 1) { //hay una rama mas larga que otra
-        if (izq.second > der.second) {  //si el lado de la izquierda es mayor miro 
-            if (izq.second - 1 < der.second) estable = false; //si le quito una hoja al izq y sigue siendo mayor
-        } else { //o si se la quito al derecho si la hace mayor al derecho
-            if (der.second - 1 < izq.second) estable = false;
-        }
-    }
-
-    return {estable, altura};
+  return {estable, altura};
 }
 
 template <typename T>
@@ -131,7 +123,6 @@ bool estable(const BinTree<T> &arbol) {
   // auxiliares, si necesitas devolver más de un resultado.
   return estable_aux(arbol).first;
 }
-
 
 // Función que trata un caso de prueba
 void tratar_caso() {

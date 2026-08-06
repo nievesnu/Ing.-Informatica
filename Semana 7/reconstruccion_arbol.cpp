@@ -171,10 +171,25 @@ using namespace std;
 
 
 // Define las funciones auxiliares que creas necesarias
+BinTree<int> reconstruir_aux(vector<int> const& preorden, int pre_ini, int pre_fin, vector<int> const& inorden, int in_ini, int in_fin){
+  if (pre_ini > pre_fin || in_ini > in_fin) return BinTree<int>();
+  int raiz = preorden[pre_ini];
+  int i = in_ini;
+  while (i <= in_fin && inorden[i] != raiz) {
+    i++;
+  }
+  //i es la raiz del preorden sacada de la posicion del inorder para dividir la izq de i y derecha de i
+  int tam_izq = i - in_ini;
 
+  BinTree<int> izq = reconstruir_aux(preorden, pre_ini + 1, pre_ini + tam_izq, inorden, in_ini, i - 1);                               
+  BinTree<int> der = reconstruir_aux(preorden, pre_ini + tam_izq + 1, pre_fin, inorden, i + 1, in_fin);
+
+  return BinTree<int>(izq, raiz, der);
+}
 
 BinTree<int> reconstruir(vector<int> const& preorden, vector<int> const& inorden) {
-
+  if (preorden.empty()) return BinTree<int>();
+  return reconstruir_aux(preorden, 0, preorden.size() - 1, inorden, 0, inorden.size() - 1);
 }
 
 // Función que trata un caso de prueba

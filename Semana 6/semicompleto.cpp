@@ -112,60 +112,28 @@ int altura(BinTree<char> t){
 }
 
 template <typename T>
-pair <bool, int> es_completo_aux(const BinTree<T> &t){
-    if (t.empty()) return {true, 0};
-    else{
-        auto [es_completo_iz, altura_iz] = es_completo_aux(t.left());
-        auto [es_completo_der, altura_der] = es_completo_aux(t.right());
-        return {es_completo_iz && es_completo_der && altura_iz == altura_der, 
-                1 + max(altura_iz, altura_der)};
-    }    
+pair<string, int>que_es(const BinTree<T> &t){
+  if (t.empty()) return {"COMPLETO", 0};
+
+  auto [tipo_iz, altura_iz] = que_es(t.left());
+  auto [tipo_der, altura_der] = que_es(t.right());
+
+  if (tipo_iz == "NADA" || tipo_der == "NADA") return {"NADA", 0};
+
+  if(tipo_iz == "COMPLETO" && tipo_der == "COMPLETO" && altura_der == altura_iz) return {"COMPLETO", altura_iz + 1};
+  if (tipo_iz == "SEMICOMPLETO" && tipo_der == "COMPLETO" && altura_iz == altura_der + 1) return {"SEMICOMPLETO", 1 + altura_iz};
+  if (tipo_iz == "COMPLETO" && tipo_der == "SEMICOMPLETO" && altura_iz == altura_der) return {"SEMICOMPLETO", 1 + altura_iz};
+  if (tipo_iz == "COMPLETO" && tipo_der == "COMPLETO" && altura_iz == altura_der + 1) return {"SEMICOMPLETO", 1 + altura_iz};
+  return {"NADA", 0};
 }
 
-//O(n)
-template <typename T>
-bool es_completo(const BinTree<T> &t){
-    return es_completo_aux(t).first; //cogemos solo la primera componente
-}
-
-template<typename T>
-// Implementa las funciones recursivas que sean necesarias
-
-//hacer un pair con <enum [N, C, S] de char, altura>
-
-bool semicompleto(const BinTree<T> &t){
-
-  
-
-  if (t.empty()) return false; //si es vacio no es semi pq es completo
-  int max_nivel = 0;
-  int cur_nivel = 0;
-  if (t.left().empty() && t.right().empty()) 
-  cur_nivel++; 
-  else(){
-    if(max_nivel < cur_nivel) max_nivel = cur_nivel;
-    
-  }
-
-  
-}
 
 void tratar_caso() {
   // Introduce aquí el código para tratar un caso de prueba.
-  int casos; //casos de prueba
-  cin >> casos;
-  BinTree<char> t = read_tree<char>(cin);
-
-  while (casos!=0)
-  {
-    if(es_completo(t)) cout << "COMPLETO"<< endl;
-    else if(semicompleto(t)) cout << "SEMICOMPLETO"<< endl;
-    else cout << "NADA"<< endl;
-    casos++;
-  }
   
-  // ...
-
+  BinTree<char> t = read_tree<char>(cin);
+  auto [resultado, altura] = que_es(t);
+  cout << resultado << "\n";
 }
 
 

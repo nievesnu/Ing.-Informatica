@@ -31,9 +31,11 @@ bool tratar_caso() {
     int casos;
     cin >> casos;
     if (casos == 0) return false;
-    
+    cin.ignore(); // IMPORTANTE: limpiar '\n'
+
     map<string, set<int>> dicc;
     string linea;
+
     for (int i = 1; i <= casos; i++) {
         getline(cin, linea); //cojo toda la linea como el leandro de los toros
         stringstream ss(linea); //esta vaina es para separar la linea en palabras luego
@@ -50,14 +52,14 @@ bool tratar_caso() {
         }
     }
 
-    for (auto it = dicc.begin(); it != dicc.end(); ++it) { //auto const& [palabra, lineas] : dicc
-        string palabra = it->first;
-        set<int> lineas = it->second;
+    for (const auto& [palabra, lineas] : dicc) { //auto const& [palabra, lineas] : dicc
         cout << palabra;
-        for (auto it = lineas.begin(); it != lineas.end(); ++it) { //int l : lineas
-            cout << " " << *it;
+
+        for (int linea : lineas) {
+            cout << " " << linea;
         }
-        cout << "\n";
+
+        cout << '\n';
     }
 
     cout << "---\n";

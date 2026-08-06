@@ -155,26 +155,47 @@ template <typename T> BinTree<T> read_tree(std::istream &in) {
   if (c == '.') {
     return BinTree<T>();
   } else {
-    assert(c == '(');
-    BinTree<T> left = read_tree<T>(in);
-    T elem;
-    in >> elem;
-    BinTree<T> right = read_tree<T>(in);
-    in >> c;
-    assert(c == ')');
-    BinTree<T> result(left, elem, right);
-    return result;
+  assert(c == '(');
+  BinTree<T> left = read_tree<T>(in);
+  T elem;
+  in >> elem;
+  BinTree<T> right = read_tree<T>(in);
+  in >> c;
+  assert(c == ')');
+  BinTree<T> result(left, elem, right);
+  return result;
   }
 }
 
 using namespace std;
+template <typename T> 
+void aux(const BinTree<T> &arbol, int nivel, vector<T> &resultado) {
+  if (arbol.empty()) return;
 
+  if (nivel == resultado.size()) { //guardamos un nodo por nivel
+    resultado.push_back(arbol.root());
+  }
 
+  aux(arbol.left(), nivel + 1, resultado);
+  aux(arbol.right(), nivel + 1, resultado);
+}
+
+vector<int> perfil(BinTree<int> arbol) {
+  vector<int> resultado;
+  aux(arbol, 0, resultado);
+  return resultado;
+}
 
 // Función que trata un caso de prueba
 void tratar_caso() {
+  
   BinTree<int> t = read_tree<int>(cin);
-  // ...
+  vector<int> res = perfil(t);
+  for (size_t i = 0; i < res.size(); ++i) {
+    cout << res[i] << (i + 1 < res.size() ? " " : "");
+  }
+  cout << "\n";
+  
 }
 
 

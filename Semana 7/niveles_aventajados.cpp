@@ -167,11 +167,35 @@ template <typename T> BinTree<T> read_tree(std::istream &in) {
 }
 
 using namespace std;
+vector<int> aux(const BinTree<int> &tree, int nivel, vector<int> maximos){
 
+  vector<int> resultado;
+
+  if(tree.empty()) return maximos;
+
+  if (nivel == maximos.size()) {
+      maximos.push_back(tree.root());
+    } else {
+      maximos[nivel] = max(maximos[nivel], tree.root());
+  }
+
+  maximos = aux(tree.left(), nivel + 1, maximos);
+  maximos = aux(tree.right(), nivel + 1, maximos);
+
+  return maximos;
+}
 
 // ¡No te olvides del coste!
 int num_aventajados(const BinTree<int> &tree) {
-  
+  vector<int> resultado = aux(tree, 0, {});
+  int aventajados = 0;
+  if(resultado.size() <=1) return 0;
+  for (size_t i = 1; i < resultado.size(); ++i) {
+    if (resultado[i] > resultado[i - 1]) {
+      aventajados++;
+    }
+  }
+  return aventajados;
 }
 
 // Función para tratar un caso de prueba

@@ -42,7 +42,7 @@ bool tratar_caso() {
   if (ejercicios == 0) return false;
   else{
         for (int i = 0; i < ejercicios; i++){
-            cin >> nombre;
+            cin.ignore('\n', 10);
             getline(cin, nombre);
             cin >> resultado;
             alumnos.insert({nombre, 0});
@@ -55,10 +55,11 @@ bool tratar_caso() {
         
         for (auto it = alumnos.begin(); it != alumnos.end(); ++it) {
             if (it->second != 0) {
-                cout << it->first << " " << it->second << "\n";
+                cout << it->first << ", " << it->second << "\n";
             }
-            cout << "---\n";
+           
         }
+        cout << "---\n";
     }
     return true;
 }

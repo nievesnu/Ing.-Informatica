@@ -1,23 +1,22 @@
-// Árboles densos
-// --------------
+// Árboles mellados
+// ----------------
 // Estructuras de datos
 
-
+// Añade los #include que necesites
 #include <iostream>
+#include <fstream>
 #include <cassert>
 #include <memory>
-#include <utility>
-#include <vector>
-#include <queue>
-#include <stack>
+#include <utility>  // Para la clase pair
+#include <tuple>    // Para la clase tuple
 
-// TAD de árboles binarios de búsqueda
+using namespace std;
+
+/*
+  Implementación de árboles binarios vista en clase
+*/
+
 template <class T> class BinTree {
-
-private:
-  struct TreeNode;
-  using NodePointer = std::shared_ptr<TreeNode>;
-
 public:
   BinTree() : root_node(nullptr) {}
 
@@ -51,19 +50,15 @@ public:
 
   void display(std::ostream &out) const { display_node(root_node, out); }
 
-  template <typename U> void preorder(U func) const {
-    preorder(root_node, func);
-  }
-
-  template <typename U> void inorder(U func) const { inorder(root_node, func); }
-
-  template <typename U> void postorder(U func) const {
-    postorder(root_node, func);
-  }
-
-  template <typename U> void levelorder(U func) const;
-
 private:
+  // Las definiciones de TreeNode y NodePointer dependen recursivamente
+  // la una de la otra. Por eso declaro 'struct TreeNode;' antes de NodePointer
+  // para que el compilador sepa, cuando analice la definición de NodePointer,
+  // que TreeNode va a ser definida más adelante.
+
+  struct TreeNode;
+  using NodePointer = std::shared_ptr<TreeNode>;
+
   struct TreeNode {
     TreeNode(const NodePointer &left, const T &elem, const NodePointer &right)
         : elem(elem), left(left), right(right) {}
@@ -85,63 +80,7 @@ private:
       out << ")";
     }
   }
-
-  template <typename U> static void preorder(const NodePointer &node, U func);
-
-  template <typename U> static void inorder(const NodePointer &node, U func);
-
-  template <typename U> static void postorder(const NodePointer &node, U func);
 };
-
-template <typename T>
-template <typename U>
-void BinTree<T>::preorder(const NodePointer &node, U func) {
-  if (node != nullptr) {
-    func(node->elem);
-    preorder(node->left, func);
-    preorder(node->right, func);
-  }
-}
-
-template <typename T>
-template <typename U>
-void BinTree<T>::inorder(const NodePointer &node, U func) {
-  if (node != nullptr) {
-    inorder(node->left, func);
-    func(node->elem);
-    inorder(node->right, func);
-  }
-}
-
-template <typename T>
-template <typename U>
-void BinTree<T>::postorder(const NodePointer &node, U func) {
-  if (node != nullptr) {
-    postorder(node->left, func);
-    postorder(node->right, func);
-    func(node->elem);
-  }
-}
-
-template <typename T>
-template <typename U>
-void BinTree<T>::levelorder(U func) const {
-  std::queue<NodePointer> pending;
-  if (root_node != nullptr) {
-    pending.push(root_node);
-  }
-  while (!pending.empty()) {
-    NodePointer current = pending.front();
-    pending.pop();
-    func(current->elem);
-    if (current->left != nullptr) {
-      pending.push(current->left);
-    }
-    if (current->right != nullptr) {
-      pending.push(current->right);
-    }
-  }
-}
 
 template <typename T>
 std::ostream &operator<<(std::ostream &out, const BinTree<T> &tree) {
@@ -167,58 +106,59 @@ template <typename T> BinTree<T> read_tree(std::istream &in) {
   }
 }
 
-using namespace std;
 
-int altura(BinTree<int> t){
-    if(t.empty()){ return 0;  }
-    else if(t.left().empty() && t.right().empty()){ return 1; }
-    else{
-        int altura_izq = altura(t.left());
-        int altura_der = altura(t.right());
-        return 1 + max(altura_izq, altura_der);
-    }
-}
-
+// Implementa la función pedida a continuación e indica y justifica su coste.
+// Puedes definir las funciones auxiliares que sean necesarias. Para cada una
+// de ellas, indica y justifica su coste.
 template <typename T>
-int contar_nivel(const BinTree<T> &t, int nivel_actual, int &h){
-    
+int altura(BinTree<T> t){
     if (t.empty()) return 0;
-    if (nivel_actual == h) return 1;
+    return 1 + max(altura(t.left()), altura(t.right()));
+}
+
+template <typename T>
+tuple<int, bool, bool> aux(const BinTree<T> &t, int alt_max, int alt_actual){//mella bool mella pegada a la izq, bool mella pegada a la der
+    if (t.empty()) {
+        if (alt_actual == alt_max){
+            return {1, true, true};
+        } else {
+            return {0, false, false};
+        }
+    }
+
+    if (alt_actual == alt_max) {
+        return {0, false, false};
+    }
+
+    auto [izq, mii, mid] = aux(t.left(), alt_max, alt_actual +1);
+    auto [der, mdi, mdd] = aux(t.right(), alt_max, alt_actual +1);
+
+    int mellas = izq + der;
+
+    if (mid && mdi) {
+        mellas--;
+    }
     
-    return contar_nivel(t.left(), nivel_actual+1, h) + contar_nivel(t.right(), nivel_actual+1, h)
+    return {mellas, mii, mdd};
 }
 
 template <typename T>
-pair <bool, int> es_completo_aux(const BinTree<T> &t){
-    if (t.empty()) return {true, 0};
-    else{
-        auto [es_completo_iz, altura_iz] = es_completo_aux(t.left());
-        auto [es_completo_der, altura_der] = es_completo_aux(t.right());
-        return {es_completo_iz && es_completo_der && altura_iz == altura_der, 
-                1 + max(altura_iz, altura_der)};
-    }    
-}
+int num_mellas(const BinTree<T> &t) {
+  // Implementar
+    if (t.empty()) return 0;
+    
+    int alt_max = altura(t);
+    if (alt_max <= 1) return 0; 
 
-//O(n)
-template <typename T>
-bool es_completo(const BinTree<T> &t){
-    return es_completo_aux(t).first; //cogemos solo la primera componente
-}
-
-// Define las funciones auxiliares que sean necesarias
-
-int ascendente_denso(const BinTree<int> &tree) {
-    int h = altura(tree);
-    int max_nodos = (1 << (h-1));
-    int nodos_ultimo = contar_nivel(tree, 1, h);
-    int mellas = max_nodos - nodos_ultimo;
+    auto [mellas, borde_izq, borde_der] = aux(t, alt_max, 1);
+    
     return mellas;
 }
 
-// Función que trata un caso de prueba
+// Función para tratar UN caso de prueba.
 void tratar_caso() {
-  BinTree<int> tree = read_tree<int>(std::cin);
-  std::cout << (ascendente_denso(tree) ? "SI" : "NO") << std::endl;
+  BinTree<char> t = read_tree<char>(cin);
+  cout << num_mellas(t) << "\n";
 }
 
 int main() {

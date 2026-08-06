@@ -38,22 +38,82 @@ Sin cambios
 // Añade los #include que creas necesarios
 
 #include <iostream>
-#include <cassert>
+#include <map>
+#include <vector>
+#include <sstream>
 
 using namespace std;
-
 
 // 
 // Implementa a continuación la función que trata un caso de prueba.
 //
 
+map<string, int> leer_diccionario(const string &linea) {
+  map<string, int> pares;
+  string clave;
+  int valor;
+  stringstream ss(linea);
+
+  while (ss >> clave >> valor) {
+    pares[clave] = valor;
+  }
+  return pares;
+}
+
 void tratar_caso() {
-  // ...
+  string linea_ant, linea_nue;
+  
+  getline(cin, linea_ant);
+  getline(cin, linea_nue);
+
+  map<string, int> antiguo = leer_diccionario(linea_ant);
+  map<string, int> nuevo = leer_diccionario(linea_nue);
+
+  vector<string> añadidas, eliminadas, modificadas;
+
+  for (auto const& [clave, valor] : nuevo) {
+    if (antiguo.find(clave) == antiguo.end()) añadidas.push_back(clave); //nuevas
+    else if (antiguo[clave] != valor) modificadas.push_back(clave); //mod
+  }
+
+  for (auto const& [clave, valor] : antiguo) {
+    if (nuevo.find(clave) == nuevo.end()) eliminadas.push_back(clave); //eliminadas
+  }
+
+  bool cambios = false;
+
+  if (!añadidas.empty()) {
+    cambios = true;
+    cout << "+";
+    for (const string& m : añadidas) cout << " " << m;
+    cout << "\n";
+  }
+
+  if (!eliminadas.empty()) {
+    cambios = true;
+    cout << "-";
+    for (const string& m : eliminadas) cout << " " << m;
+    cout << "\n";
+  }
+
+  if (!modificadas.empty()) {
+    cambios = true;
+    cout << "*";
+    for (const string& m : modificadas) cout << " " << m;
+    cout << "\n";
+  }
+
+  if (!cambios) {
+    cout << "Sin cambios\n";
+  }
+
+  cout << "---\n";
 }
 
 
 int main() {  
   int num_casos;
+
   cin >> num_casos;
   cin.ignore(); // Leemos todos los caracteres hasta el fin de línea
 

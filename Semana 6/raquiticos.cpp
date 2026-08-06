@@ -6,7 +6,6 @@
 #include <iostream>
 #include <cassert>
 #include <memory>
-#include <cstdlib>
 
 // TAD de árboles binarios de búsqueda
 template <class T> class BinTree {
@@ -104,33 +103,7 @@ using namespace std;
 
 // Implementa las funciones recursivas que sean necesarias
 
-/*
-esto está bien pero revisitas los nodos mazo veces entonces el costo es o(n^2) y es una mierda
-template <class T>
-int altura(BinTree<T> t){
-    if(t.empty()){ return 0;  }
-    else if(t.left().empty() && t.right().empty()){ return 1; }
-    else{
-        int altura_izq = altura(t.left());
-        int altura_der = altura(t.right());
-        return 1 + max(altura_izq, altura_der);
-    }
-}
-
-template <class T>
-bool es_equilibrado(BinTree<T> t){
-    if(t.empty()){ return true;  }
-    int a_izq = altura(t.left());
-    int a_der = altura(t.right());
-    
-    if(altura(abs(a_izq - a_der) > 1)) return false;
-    else return es_equilibrado(t.left()) && es_equilibrado(t.right());
-}
-*/
-
-
-template <class T>
-pair<bool,int> raq_aux(const BinTree<T> &t){ // (es_raquitico, altura)
+/*pair<string,int> raq_aux(const BinTree<T> &t){ // (es_raquitico, altura)
     if (t.empty()) return {true, 0};
 
     auto [raq_izq, a_izq] = raq_aux(t.left());
@@ -145,20 +118,38 @@ pair<bool,int> raq_aux(const BinTree<T> &t){ // (es_raquitico, altura)
                  (a_izq == 0 && a_der == 0) ); // hoja
 
     return {raq, altura};
-}
+}*/
+template <typename T>
+pair<string, int>queso(const BinTree<T> &t){
+    if (t.empty()) return {"RAQUITICO", 0};
 
-template <class T>
-bool es_raquitico(const BinTree<T> &t){
-    return raq_aux(t).first;
+    auto [tipo_iz, a_izq] = queso(t.left());
+    auto [tipo_der, a_der] = queso(t.right());
+    
+    if (tipo_iz == "NADA" || tipo_der == "NADA") return {"NADA", 0};
+
+    bool eq = abs(a_izq - a_der) <= 1;
+    int altura = 1 + max(a_izq, a_der);
+
+    if(!eq) return {"NADA", 0};
+
+    if (tipo_iz == "RAQUITICO" && tipo_der == "RAQUITICO" && 
+        (abs(a_izq - a_der) == 1 || (a_izq == 0 && a_der == 0))) {
+        return {"RAQUITICO", altura};
+    }
+
+    return {"EQUILIBRADO", altura};
 }
 
 void tratar_caso() {
   // Introduce aquí el código para tratar un caso de prueba.
 
   BinTree<char> t = read_tree<char>(cin);
-  es_raquitico(t);
+  auto [resultado, altura] = queso(t);
+  cout << resultado << "\n";
 
 }
+
 
 int main() {
   // La entrada comienza por el número de casos de prueba

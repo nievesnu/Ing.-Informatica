@@ -171,10 +171,55 @@ using namespace std;
 
 // Define las funciones que sean necesarias
 
+bool primo(int n){
+  if (n < 2) return false;
+    for (int i = 2; i * i <= n; ++i) {
+      if (n % i == 0) return false;
+    }
+  return true;
+}
+
+pair<int, int> aux(BinTree<int> t, int act){ //devuelve numero y profundidad 
+
+  if (t.empty()) return {-1, 1000};
+
+  int num = t.root();
+  
+  if(primo(num)) return {-1, 1000};
+
+  int multiplo = -1;
+  int prof = 1000;
+
+  if (num%7==0){
+    multiplo = num;
+    prof = act;
+  }
+
+  auto [niz, piz] = aux(t.left(), act + 1);
+  auto [nder,pder] = aux(t.right(), act +1);
+
+  if(piz < prof){
+    prof = piz;
+    multiplo = niz;
+  }
+  if(pder < prof){
+    prof = pder;
+    multiplo = nder;
+  }
+
+  return{multiplo, prof};
+}
+
 // Función que trata un caso de prueba
 void tratar_caso() {
   BinTree<int> t = read_tree<int>(cin);
-  // Continuar...
+  auto [valor, profundidad] = aux(t, 1);
+
+  if (valor == -1) {
+    cout << "NO HAY\n";
+  } else {
+    cout << valor << " " << profundidad << "\n";
+  }
 }
 
 

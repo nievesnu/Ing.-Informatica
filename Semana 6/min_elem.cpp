@@ -105,22 +105,19 @@ using namespace std;
 template <typename T>
 T minimo(const BinTree<T> &arbol) {
   // Implementar
-  assert(!arbol.empty()); //ns como conchas es el arbol (int char string...) le obligo a no estar vacio
-  if(arbol.left().empty()  && arbol.right().empty()) return arbol.root();
-  
-  T min_og = arbol.root(); //ahora la raiz es el minimo y todo lo comparo con ella
-
-  if (!arbol.left().empty()) {
-        T min_izq = minimo(arbol.left());
-        if (min_izq < min_og) min_og = min_izq;
+  T mini;
+  assert(!arbol.empty());
+  if(arbol.left().empty() && arbol.right().empty()) return arbol.root();
+  else{
+    mini = arbol.root();
+    if(!arbol.left().empty()){
+      mini = min(mini, minimo(arbol.left()));
     }
-
-    if (!arbol.right().empty()) {
-        T min_der = minimo(arbol.right());
-        if (min_der < min_og) min_og = min_der;
+    if(!arbol.right().empty()){
+      mini = min(mini, minimo(arbol.right()));
     }
-
-    return min_og;
+  }
+  return mini;
 }
 
 bool tratar_caso() {
@@ -130,19 +127,26 @@ bool tratar_caso() {
 
   // Tendrás que utilizar read_tree<string> o read_tree<int> en función de si la primera línea
   // leida es N o P.
+    char primera;
+    if (!(cin >> primera)) return false;
+    //BinTree<T> t; //declarar esto aqui okay con template <typename T> encima de la funcion
 
-  BinTree<int> t = read_tree<int>(cin);
-
-    if (t.empty()) {
-        cout << "Arbol vacio\n";
-    } else {
-        int min = minimo(t);
-        cout << "Minimo: " << min << "\n";
+    if(primera == 'N'){
+        BinTree<int> t = read_tree<int>(cin);
+        if (t.empty()) {
+            cout << "Arbol vacio\n";
+        } 
+        cout << minimo(t) << "\n";
     }
-
+    if(primera == 'P'){
+        BinTree<string> t = read_tree<string>(cin);
+        if (t.empty()) {
+            cout << "Arbol vacio\n";
+        }   
+        cout << minimo(t) << "\n";
+    }
     return true;
 }
-
 
 int main() {
   // Ejecutamos tratar_caso() hasta que devuelva false
@@ -150,4 +154,3 @@ int main() {
 
   return 0;
 }
-

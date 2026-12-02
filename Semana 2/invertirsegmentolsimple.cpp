@@ -171,8 +171,28 @@ void ListLinkedSingle::display(std::ostream &out) const {
 
 
 // Implementa aquí la función pedida
+//el costo es o(n) pq accedo a nth node q me recorre toda la lista en el peor caso so n es el numelems de la lista, coste lineal
 void ListLinkedSingle::reverse_segment(int index, int length) {
   // ...
+  if (length <= 1) return;
+
+  Node* prev;
+  if(index == 0) prev = head;
+  else prev = nth_node(index-1);
+
+  Node* current = prev->next; //aqui antes tenia nth_node(index) pero es mejor el prev.next pq no vuelve a recorrer la lista = menos coste
+  Node* first = current; //para actualizar el siguiente
+  Node* prev2 = nullptr; //como guardo dos veces el prev wtf
+  for (int i = index; i < index+length; i++)
+  {
+    Node* sig = current->next;
+    
+    current->next = prev2;// invertir enlace
+    prev2 = current;// avanzar prev
+    current = sig;// avanzar current
+  }
+  prev->next = prev2;
+  first->next = current;
 }
 
 
@@ -184,13 +204,23 @@ using namespace std;
 // ha encontrado con fin de fichero. Devuelve `true` en caso
 // contrario
 bool tratar_caso() {
-    int N, P, L;
-    cin >> N >> P >> L;
-    if (cin.eof()) return false;
+  int N, P, L;
+  cin >> N >> P >> L;
+  if (cin.eof()) return false;
 
-    // ...
+  ListLinkedSingle lista;
 
-    return true;
+  for (int i = 0; i < N; i++) {
+    int x;
+    cin >> x;
+    lista.push_back(x);
+  }
+
+  lista.reverse_segment(P, L);
+
+  lista.display();
+  cout << '\n';
+  return true;
 }
 
 int main() {

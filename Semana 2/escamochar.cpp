@@ -194,13 +194,75 @@ void ListLinkedSingle::display(std::ostream &out) const {
 
 
 // ¡No olvides indicar el coste del método!
+//el coste es o(n) siendo n los elementos de la lista original 
 void ListLinkedSingle::escamochar(ListLinkedSingle &dest) {
-  // ...
-}
+  if (head == nullptr) return; //lista vacia
 
+  dest.head = nullptr; //cabeza destino vacia 
+  Node* dest_tail = nullptr; //puntero al final de destino para nodos ultimos y no recorrer la lista dos veces asi reducir costo de on a o1
+
+  while (head != nullptr && head->value < 0) { //mientras lista no vacia y valor primero negativo
+    Node* primero = head; //puntero al primer elemento q sabemos q es negativo
+    head = head->next; //apuntamos la cabeza al siguiente
+
+    primero->next = nullptr; // el siguiente a primero lo apuntamos a nada
+
+    if (dest.head == nullptr) { //si la cabeza es vacia
+      dest.head = primero; //insertamos el primero al ppio
+      dest_tail = primero; //apuntamos el ult tambn pq solo hay 1 nodo
+    } else { //si dest no es vacio
+      dest_tail->next = primero; //lo metemos al siguiente de la cola 
+      dest_tail = primero; //actualizamos el ult de la cola con el ult valor negativo insertado
+    }
+  }
+
+  if (head == nullptr) return; //si se ha vaciado la lista p.e. dos nums negativos 
+
+  Node* current = head; //nuevo nodo a la cabeza
+  Node* ultimo = nullptr;
+
+  while (current != nullptr) { //miramos q current no sea el ultimo 
+    if (current->value >= 0) { //current positivo avanzamos
+      ultimo = current;
+    }
+    current = current->next;
+  } //aqui se ha encontrado con un negativo
+
+  Node* quitado= ultimo->next;
+  ultimo->next = nullptr;
+
+  if(quitado != nullptr){
+    if (dest.head == nullptr)
+    {
+      dest.head = quitado;
+    }else{
+      dest_tail->next = quitado;
+    }
+  }
+}
 
 void tratar_caso() {
   // Introduce aquí el código para tratar un caso de prueba.
+  int N;
+  cin >> N;
+
+  ListLinkedSingle lista;
+  ListLinkedSingle dest;
+
+  for (int i = 0; i < N; i++) {
+    int x;
+    cin >> x;
+    lista.push_front(x);
+  }
+
+  lista.escamochar(dest);
+
+  lista.display();
+  cout << '\n';
+
+  dest.display();
+  cout << '\n';
+
 }
 
 

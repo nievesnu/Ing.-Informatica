@@ -172,7 +172,15 @@ void ListLinkedSingle::display(std::ostream &out) const {
 
 // Implementa aquí la función pedida
 void ListLinkedSingle::duplicate() {
-  // ...
+  // la insercion y asignacion es constante so costo o (1)
+  Node* cur = head->next;
+  while (cur!=nullptr)
+  {
+    Node *duplicado = new Node{cur->value, cur->next};
+
+    cur->next = duplicado;
+    cur = duplicado->next;
+  }
 }
 
 
@@ -181,7 +189,20 @@ using namespace std;
 
 // Función para tratar un caso de prueba
 void tratar_caso() {
-    // ...
+  ListLinkedSingle lista;
+
+    int x;
+    cin >> x;
+
+    while (x != 0) {
+        lista.push_back(x);
+        cin >> x;
+    }
+
+    lista.duplicate();
+
+    lista.display();
+    cout << '\n';
 }
 
 int main() {

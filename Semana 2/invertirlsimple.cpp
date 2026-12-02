@@ -172,16 +172,40 @@ void ListLinkedSingle::display(std::ostream &out) const {
 
 // Implementa aquí la función pedida
 void ListLinkedSingle::reverse() {
-  // ...
-}
+  //
+  Node* prev = nullptr;
+  Node* current = head->next;
 
+  while (current != nullptr) {
+    Node* next = current->next; // guardar siguiente
+    
+    current->next = prev;// invertir enlace
+    prev = current;// avanzar prev
+    current = next;// avanzar current
+  }
+
+  head->next = prev;
+}
 
 using namespace std;
 
 
 // Función para tratar un caso de prueba
 void tratar_caso() {
-    // ...
+  ListLinkedSingle lista;
+
+    int x;
+    cin >> x;
+
+    while (x != 0) {
+        lista.push_back(x);
+        cin >> x;
+    }
+
+    lista.reverse();
+
+    lista.display();
+    cout << '\n';
 }
 
 int main() {

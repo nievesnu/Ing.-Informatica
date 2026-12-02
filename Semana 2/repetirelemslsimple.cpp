@@ -128,26 +128,26 @@ void ListLinkedSingle::pop_back() {
     delete head;
     head = nullptr;
   } else {
-    Node *previous = head;
-    Node *current = head->next;
+    Node *curious = head;
+    Node *sigrent = head->next;
 
-    while (current->next != nullptr) {
-      previous = current;
-      current = current->next;
+    while (sigrent->next != nullptr) {
+      curious = sigrent;
+      sigrent = sigrent->next;
     }
 
-    delete current;
-    previous->next = nullptr;
+    delete sigrent;
+    curious->next = nullptr;
   }
 }
 
 int ListLinkedSingle::size() const {
   int num_nodes = 0;
 
-  Node *current = head;
-  while (current != nullptr) {
+  Node *sigrent = head;
+  while (sigrent != nullptr) {
     num_nodes++;
-    current = current->next;
+    sigrent = sigrent->next;
   }
 
   return num_nodes;
@@ -156,34 +156,34 @@ int ListLinkedSingle::size() const {
 
 ListLinkedSingle::Node * ListLinkedSingle::last_node() const {
   assert (head != nullptr);
-  Node *current = head;
-  while (current->next != nullptr) {
-    current = current->next;
+  Node *sigrent = head;
+  while (sigrent->next != nullptr) {
+    sigrent = sigrent->next;
   }
-  return current;
+  return sigrent;
 }
 
 ListLinkedSingle::Node * ListLinkedSingle::nth_node(int n) const {
   assert (0 <= n);
-  int current_index = 0;
-  Node *current = head;
+  int sigrent_index = 0;
+  Node *sigrent = head;
 
-  while (current_index < n && current != nullptr) {
-    current_index++;
-    current = current->next;
+  while (sigrent_index < n && sigrent != nullptr) {
+    sigrent_index++;
+    sigrent = sigrent->next;
   }
 
-  return current;
+  return sigrent;
 }
 
 void ListLinkedSingle::display(std::ostream &out) const {
   out << "[";
   if (head != nullptr) {
     out << head->value;
-    Node *current = head->next;
-    while (current != nullptr) {
-      out << ", " << current->value;
-      current = current->next;
+    Node *sigrent = head->next;
+    while (sigrent != nullptr) {
+      out << ", " << sigrent->value;
+      sigrent = sigrent->next;
     }
   }
   out << "]";
@@ -191,13 +191,69 @@ void ListLinkedSingle::display(std::ostream &out) const {
 
 
 // Implementa aquí la función pedida. No olvides indicar el coste.
-void ListLinkedSingle::replicate(const ListLinkedSingle &ys) {
+void ListLinkedSingle::replicate(const ListLinkedSingle &ys) { //oportunidad perdida de llamar a la fuinciom replicante
+  Node *cur = head;
+  Node *mult = ys.head;
+  Node *newHead = nullptr;
+  Node *tail = nullptr;
 
+  while (cur != nullptr && mult != nullptr) {
+
+    Node *nextCur = cur->next; //guardamos next
+
+    if (mult->value > 0) {
+
+      if (newHead == nullptr) {
+        newHead = cur;
+      } else {
+        tail->next = cur;
+      }
+      tail = cur;
+      for (int i = 1; i < mult->value; i++) {
+        Node *copy = new Node{cur->value, nullptr};
+        tail->next = copy;
+        tail = copy;
+      }
+    } else delete cur;
+
+    cur = nextCur;
+    mult = mult->next;
+  }
+  
+  if (tail != nullptr) {
+    tail->next = nullptr;
+  }
+
+  head = newHead;
 }
 
 
 void tratar_caso() {
   // Escribe aquí el código para tratar UN caso de prueba
+  int N;
+  cin >> N;
+
+  ListLinkedSingle xs, ys;
+  int x;
+
+  // Leer xs (vienen al revés)
+  for (int i = 0; i < N; i++) {
+    cin >> x;
+    xs.push_front(x);
+  }
+
+  // Leer ys (también vienen al revés)
+  for (int i = 0; i < N; i++) {
+    cin >> x;
+    ys.push_front(x);
+  }
+
+  // Aplicar replicate
+  xs.replicate(ys);
+
+  // Mostrar resultado
+  xs.display();
+  cout << '\n';
 }
 
 

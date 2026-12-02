@@ -1,0 +1,219 @@
+body {
+	background-color: rgb(134, 61, 42);
+}
+
+div#contenedor {
+	width: 900px;
+	margin: auto;
+	border: 1px solid black;
+	background-color: #fff;
+	margin-top: 30px;
+	box-shadow: 0 0 10px rgba(0,0,0,0.2);
+}
+
+form {
+	display: flex;
+	align-items: center;
+  }
+  
+  span {
+	margin-right: 1rem;
+  }
+  
+  select {
+	margin-right: 1rem;
+  }
+
+header {
+	padding: 30px;
+	height: 100px;
+	background-color: #f1cc9b;
+	color: white;
+	text-align: center;
+	position: relative;
+}
+
+header a, header a:visited {
+	color: white;
+	font-weight: bold;
+	text-decoration: none;
+} 
+
+header a:hover {
+	color: rgb(134, 61, 42);
+	font-weight: bold;
+	text-decoration: underline;
+} 
+
+nav {
+	padding: 30px;
+	float: left;
+	width: 170px;
+	background-color: #f1cc9b;
+	box-shadow: 0 0 10px rgba(0,0,0,0.2);
+	border-radius: 5px;
+	margin-top: 10px;
+}
+
+nav a, nav a:visited {
+	color: rgb(134, 61, 42);
+	font-weight: bold;
+	text-decoration: none;
+} 
+
+nav a:hover {
+	color:  rgb(134, 61, 42);
+	text-decoration: underline;
+} 
+
+
+aside {
+	padding: 10px;
+	float: right;
+	width: 150px;
+	min-height: 700px;
+	background-color: #fff;
+	box-shadow: 0 0 10px rgba(0,0,0,0.2);
+	border-radius: 5px;
+	margin-top: 10px;
+}
+
+main {
+	padding: 10px;
+	float: left;
+	min-height: 200px;
+	width: 650px;
+	background-color: #f1cc9b;
+	box-shadow: 0 0 10px rgba(0,0,0,0.2);
+	border-radius: 5px;
+	margin-top: 10px;
+}
+
+div.saludo {
+	width: 100%;
+	text-align: right;
+}
+
+fieldset {
+	border: 1px solid black;
+	width: 15em;
+	margin: 0 auto;
+}
+
+legend {
+	color: #fff;
+	background: #303030;
+	border: 1px solid black;
+	padding: 2px 6px;
+} 
+
+label {
+	text-align: right;
+	margin-right: 0.5em;
+	display: block;
+}
+
+input[type='text'] {
+	display: block;
+}
+
+button {
+	margin-left: 100px;
+}
+
+#logo {
+    position: absolute; /* posición absoluta para fijar la posición */
+    top: 50%; /* distancia desde arriba */
+    left: 20%; /* distancia desde la izquierda */
+    transform: translate(-50%, -50%); /* centrado vertical y horizontal */
+    width: 180px; /* ancho */
+    height: 140px; /* altura */
+}
+
+#discos {
+    position: relative; 
+    width: 200px; /* ancho */
+    height: 200px; /* altura */
+    margin-bottom: 30px;
+    border: 3px solid #000000;
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(0,0,0,0.2);
+}
+
+#discos:hover {
+	transform: scale(1.1); 
+}
+
+#destacados{
+    position: relative;
+    padding-left: 180px;
+    padding-right: 15px;
+}
+
+div.producto img {
+	width: 100%;
+	max-width: 350px;
+	height: 350px;
+	margin-bottom: 10px;
+	display: block;
+	margin-left: auto;
+	margin-right: auto;
+}
+  
+div.producto h4, .producto h5, .producto p {
+	margin: 0;
+	text-align: center;
+}
+  
+div.producto h4 {
+	font-size: 24px;
+	margin-bottom: 5px;
+	text-align: center;
+}
+  
+div.producto h5 {
+	font-size: 18px;
+	margin-bottom: 5px;
+}
+  
+div.producto p {
+	font-size: 16px;
+	line-height: 1.5;
+	margin-bottom: 10px;
+}
+  
+div.producto p:last-of-type {
+	font-size: 18px;
+	font-weight: bold;
+	color: rgb(92, 28, 28);
+}
+  
+
+div.precio {
+    text-align: center;
+}
+
+.precio {
+    text-align: center;
+}
+
+button {
+	background-color: #af7c4c; /* Color de fondo */
+	border: none; /* Quita los bordes */
+	color: white; /* Color del texto */
+	padding: 10px 20px; /* Ajusta el padding (relleno) del botón */
+	text-align: center; /* Centra el texto dentro del botón */
+	text-decoration: none; /* Quita cualquier subrayado de enlace */
+	display: inline-block; /* Establece el botón como un elemento en línea */
+	font-size: 16px; /* Tamaño del texto */
+	margin: 10px 5px; /* Ajusta el margen (espacio) del botón */
+	cursor: pointer; /* Cambia el cursor al pasar por encima del botón */
+	border-radius: 5px; /* Agrega un radio de esquina a los botones */
+	box-shadow: 2px 2px 2px #cf8a8a; /* Agrega una sombra al botón */
+  }
+  
+  /* Estilos para cuando se pasa el cursor por encima del botón */
+  button:hover {
+	background-color: rgb(92, 28, 28);
+  }
+  

@@ -1,0 +1,70 @@
+Material proporcionado
+======================
+main2.cpp: El programa principal que realiza la prueba del
+algoritmo solicitado y el prototipo de la función que 
+debe ejecutar dicho algoritmo (bool k_exclusivo(const Arbin<char>& a, int k)). 
+Aparte de dicha función, pueden implementarse todos
+los subprogramas auxiliares que se consideren oportunos.
+Debe indicarse, así mismo, la complejidad resultante
+en el comentario que precede a la función.
+
+IMPORTANTE: Deben ponerse el nombre y apellidos, así como el número de
+usuario en el juez asignado en el examen, al comienzo del archivo main2.cpp
+
+
+Formato de la entrada
+=====================
+Cada caso consta de dos lineas:
+- En la primera linea aparece descripción de un árbol binario.
+- En la segunda linea aparece el valor 'k'
+
+Para describir los árboles se sigue el siguiente convenio:
+-Los árboles vacíos se escriben como #
+-Los árboles simples se escriben como [c],
+ con 'c' el contenido del nodo.
+-Los árboles compuestos se escriben como 
+ (IcD), donde: (i) I es el hijo izquierdo;
+ (ii) c es el contenido de la raiz; 
+ (iii) D es el hijo derecho. 
+ 
+ La lista de casos se termina con un fin de fichero (CTRL^Z). 
+
+Formato de la salida
+====================
+Para cada caso se escribe SI si el árbol es k-exclusivo,
+y NO si no lo es.
+
+
+Ejemplo de entrada (los tres últimos casos usan el árbol del enunciado)
+==================
+#
+1
+[5]
+1
+([5]5#)
+1
+([5]5#)
+2
+(#5[5])
+1
+(#5[5])
+2
+((([2]1#)0#)1([3]0[4]))
+1
+((([2]1#)0#)1([3]0[4]))
+2
+((([2]1#)0#)1([3]0[4]))
+100
+
+Salida asociada
+===============
+SI
+SI
+NO
+SI
+NO
+SI
+NO
+SI
+SI
+

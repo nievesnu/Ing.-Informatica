@@ -1,0 +1,41 @@
+/*{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Compile C++ (MSYS2)",
+      "type": "shell",
+      "command": "C:/msys64/ucrt64/bin/g++.exe",
+      "args": [
+        "-std=c++17",
+        "-O2",
+        "-Wall",
+        "${file}",
+        "-o",
+        "${fileDirname}/${fileBasenameNoExtension}.exe"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": ["$gcc"]
+    }
+  ]
+}*/
+
+/* SI USO ESTO Y EL LAUNCH
+
+Compilar
+Ctrl + Shift + B
+genera: NOMBRE.EXE
+
+Ejecutar (sin debug)
+En terminal:
+.\NOMBRE.exe
+
+Debug: pon breakpoints (clic a la izquierda del código)
+Pulsa F5
+
+RUN rapido: Ctrl + Alt + N
+
+*se recomienda compilar siempre con: g++ -std=c++17 -O2 -Wall nombre.cpp -o nombre.exe
+*/

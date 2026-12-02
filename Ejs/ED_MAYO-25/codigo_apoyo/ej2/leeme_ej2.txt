@@ -1,0 +1,89 @@
+Material proporcionado
+======================
+main2.cpp: El programa principal que realiza la prueba del
+algoritmo solicitado, e incluye la clase de los elementos del árbol (con 
+sobrecargas de los operadores << y >>) y el prototipo de la función que debe ejecutar el algoritmo 
+Lista<string> apagones(const Arbin<Consumidor>& a, int suministro)
+ 
+Aparte de dicha función, pueden implementarse todos
+los subprogramas auxiliares que se consideren oportunos.
+Debe indicarse, así mismo, la complejidad resultante
+en el comentario que precede a la función.
+
+IMPORTANTE: Deben ponerse el nombre y apellidos, así como el número de usuario en el juez asignado en el examen, al comienzo del archivo main2.cpp
+
+
+Formato de la entrada
+=====================
+Cada caso consta de la descripción de un árbol binario en una línea y de un valor entero (el suministro) en la línea siguiente.
+Para describir los árboles se sigue el siguiente convenio:
+-Los árboles vacíos se escriben como #
+-Los árboles simples se escriben como [c],
+ con 'c' el contenido del nodo.
+-Los árboles compuestos se escriben como 
+ (IcD), donde: (i) I es el hijo izquierdo;
+ (ii) c es el contenido de la raiz; 
+ (iii) D es el hijo derecho.
+El contenido 'c' de cada nodo está compuesto por una cadena formada por una única palabra (cups) y un valor entero (demanda).
+ 
+La lista de casos se termina con un fin de fichero (CTRL^Z). 
+
+Formato de la salida
+====================
+Para cada caso se escribe el resultado devuelto por
+'apagones' ejecutada sobre el árbol y el suministro leídos.
+
+
+Ejemplo de entrada (Los dos últimos corresponden a los ejemplos del enunciado)
+==================
+#
+2
+[cups 10]
+1
+[cups 10]
+20
+[cups 10]
+10
+(#cups1 10[cups2 20])
+35
+(#cups1 10[cups2 20])
+29
+(#cups1 10[cups2 20])
+5
+([cups2 20]cups1 10#)
+35
+([cups2 20]cups1 10#)
+29
+([cups2 20]cups1 10#)
+5
+([cups2 20]cups1 10[cups3 30])
+100
+([cups2 20]cups1 10[cups3 30])
+40
+([cups2 20]cups1 10[cups3 30])
+25
+([cups2 20]cups1 10[cups3 30])
+5
+(([cups2 50]cups1 10#)cups0 10(#cups3 20([cups5 10]cups4 5([cups7 10]cups6 60#))))
+175
+(([cups2 50]cups1 10#)cups0 10(#cups3 20([cups5 10]cups4 5([cups7 10]cups6 60#))))
+150
+
+Salida asociada
+===============
+
+cups
+
+
+
+cups2
+cups1 cups2
+
+cups2
+cups1 cups2
+
+cups3
+cups2 cups3
+cups1 cups2 cups3
+
+cups6 cups7

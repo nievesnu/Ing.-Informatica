@@ -1,13 +1,14 @@
+import os
 from netmiko import ConnectHandler
 import datetime
 
 # Define the router connection details
 device = {
     'device_type': 'cisco_ios',  # Cisco device type
-    'host': '10.10.20.48',  # IP address of the router
-    'username': 'developer',  # SSH username
-    'password': 'C1sco12345',  # SSH password
-    'secret': 'C1sco12345',  # Enable password (if required)
+    'host': os.environ.get('ROUTER_HOST', '10.10.20.48'),  # IP address of the router
+    'username': os.environ.get('ROUTER_USER', 'developer'),  # SSH username
+    'password': os.environ.get('ROUTER_PASSWORD', ''),  # SSH password
+    'secret': os.environ.get('ROUTER_SECRET', ''),  # Enable password (if required)
 }
 
 # Connect to the router

@@ -1,3 +1,4 @@
+import os
 # Configuration deployment on a router CISCO
 
 import json
@@ -178,10 +179,10 @@ if __name__ == "__main__":
     secure_file = "nice_changes.jsonl"
     dataset_output_path = Path("generated_dataset.jsonl")
 
-    hostname = "10.10.20.48"
-    username = "developer"
-    password = "C1sco12345"
-    enable_password = "C1sco12345"
+    hostname = os.environ.get("ROUTER_HOST", "10.10.20.48")
+    username = os.environ.get("ROUTER_USER", "developer")
+    password = os.environ.get("ROUTER_PASSWORD", "")
+    enable_password = os.environ.get("ROUTER_SECRET", "")
 
     try:
         vulnerabilities, secure_changes = load_all_data(vuln_file, secure_file)

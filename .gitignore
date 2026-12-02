@@ -1,0 +1,28 @@
+# Visual Studio
+.vs/
+[Dd]ebug/
+[Rr]elease/
+x64/
+*.ipch
+*.pdb
+*.ilk
+*.obj
+*.exe
+*.VC.db
+*.suo
+*.user
+
+# IntelliJ / Java
+out/
+*.class
+
+# Python
+__pycache__/
+*.py[cod]
+*.log
+.env
+
+# Sistema
+*Zone.Identifier
+.DS_Store
+Thumbs.db

@@ -1,0 +1,261 @@
+Material proporcionado
+======================
+main3.cpp: El programa principal que lee y ejecuta casos. 
+Dicho programa NO debe modificarse.
+
+mcdonovans.h:  Definición de la parte pública de la clase "Mcdonovans"
+y otras definiciones auxiliares. A esta definición 
+deben añadirse los detalles de representación, en la parte privada. 
+Así mismo, en este archivo podrán realizarse las definiciones auxiliares 
+e inclusiones de bibliotecas que se consideren oportunas.
+
+mcdonovans.cpp: Aquí deben implementarse las operaciones del TAD.
+Aparte de implementar cada método de la clase, deberá indicarse
+y justificarse su complejidad en los comentarios que los preceden.
+En este archivo puede implementarse también todos aquellos métodos 
+auxiliares que se consideren oportunos. 
+
+IMPORTANTE: Debes incluir también tu nombre y apellidos y tu usuario del juez
+al comienzo del comentario que aparece para tal fin en mcdonovans.h y mcdonovans.cpp
+
+
+Formato de los archivos de entrada y respuestas para las entradas
+=================================================================
+El main lee y ejecuta una serie de órdenes correspondientes a
+acciones a realizar sobre el sistema de gestión de pedidos y riders.
+
+Las órdenes son las siguientes (se indica la respuesta asociada a la orden):
+
+- iniciaJornada numRiders matricula1 nombre1 matricula2 nombre2 ... matricula_numRiders nombre_numRiders
+Registra los datos de los 'numRiders' riders en el sistema (ejecuta la operación inicio_jornada(...)) 
+Como respuesta imprime RIDERS_INCORPORADOS si el registro se ha llevado
+a cabo satisfactoriamente, SIN_RIDERS si la lista de datos de riders proporcionada está vacía o YA_HAY_RIDERS en caso de que ya hubiese riders registrados.
+
+- registraPedido id_pedido dir_pedido
+Ejecuta la operación registra_pedido(...) sobre el pedido con identificador 'id_pedido' 
+y dirección de entrega 'dir_pedido'. 
+Imprime REGISTRO_PEDIDO_OK si el registro ha tenido éxito,
+o ID_PEDIDO_DUPLICADO en caso de que el pedido ya estuviera
+registrado en el sistema.
+
+- estadoPedido id_pedido
+Ejecuta la operación estado_pedido(...) sobre el pedido con identificador 'id_pedido'  
+Si el pedido está registrado en el sistema, imprime EN_PREPARACION, PREPARADO
+o EN_CAMINO según el estado en el que el pedido se encuentre.
+Si no está registrado imprime ID_PEDIDO_INEXISTENTE.
+
+- pedidoPreparado id_pedido
+Ejecuta la operación pedido_preparado(...) sobre el pedido con identificador 'id_pedido'.
+Si la acción se ejecuta satisfactoriamente, imprime OK.
+Si el estado en el que se encuentra el pedido no le permite pasar al estado 'preparado', imprime ACCION_SIN_EFECTO.
+Si el pedido no está registrado en el sistema imprime ID_PEDIDO_INEXISTENTE.
+
+- enEspera
+Ejecuta la operación esperando_en_fila(...).
+Si hay pedidos preparados esperando en fila imprime HAY_PEDIDOS_EN_FILA_PREPARADOS; 
+si no, imprime NO_HAY_PEDIDOS_EN_FILA_PREPARADOS.
+
+- pedidoEnCamino
+Ejecuta la operación pedido_enCamino(...)
+Si la operación finaliza con éxito imprime: id_pedido dir_pedido ASIGNADO A matricula_rider nombre_rider
+donde 'id-pedido' y 'dir_pedido' son el identificador y la dirección del pedido que se pone en camino, respectivamente,
+y 'matricula_rider' y 'nombre_rider' son la matrícula y el nombre del rider que lo lleva al destino, respectivamente.
+Si no hay riders registrados o no hay pedidos preparando esperando rider, imprime ERROR_ASIGNACION
+
+- pedidoEntregado id_pedido
+Ejecuta la operación pedido_entregado(...) sobre el pedido con identificador 'id_pedido'
+Imprime ADIOS_PEDIDO si el pedido puede abandonar el sistema, PEDIDO_ACTIVO si el pedido
+se encuentra en un estado que le imposibilita haber sido entregado, o ID_PEDIDO_INEXISTENTE si no hay registrado un pedido con ese identificador. 
+
+
+A continuación se muestran diferentes ejemplos de e/s para hacer pruebas básicas
+de cada operación del TAD
+
+=========================
+PARA PROBAR inicioJornada
+=========================
+
+ENTRADA
+=======
+iniciaJornada 0 
+iniciaJornada 3 0001aaa Pedro 0005ccc Paula 0003bbb Ian
+iniciaJornada 2 0009eee Carlota 0007ddd Mario
+
+SALIDA 
+======
+SIN_RIDERS
+RIDERS_INCORPORADOS
+YA_HAY_RIDERS
+
+
+=========================
+PARA PROBAR registraPedido
+=========================
+
+ENTRADA
+=======
+registraPedido 1 Avenida_America_100
+registraPedido 2 Calle_Alcala_60
+registraPedido 1 Calle_Arenal_2
+
+SALIDA 
+======
+REGISTRO_PEDIDO_OK
+REGISTRO_PEDIDO_OK
+ID_PEDIDO_DUPLICADO
+
+
+=========================
+PARA PROBAR estadoPedido
+=========================
+
+ENTRADA
+=======
+registraPedido 1 Avenida_America_100
+estadoPedido 0
+estadoPedido 1
+
+SALIDA 
+======
+REGISTRO_PEDIDO_OK
+ID_PEDIDO_INEXISTENTE
+EN_PREPARACION
+
+
+=========================
+PARA PROBAR pedidoPreparado
+=========================
+
+ENTRADA
+=======
+registraPedido 1 Avenida_America_100
+estadoPedido 1
+pedidoPreparado 1
+estadoPedido 1
+pedidoPreparado 1
+estadoPedido 1
+pedidoPreparado 0
+
+SALIDA 
+======
+REGISTRO_PEDIDO_OK
+EN_PREPARACION
+OK
+PREPARADO
+ACCION_SIN_EFECTO
+PREPARADO
+ID_PEDIDO_INEXISTENTE
+
+
+=========================
+PARA PROBAR enEspera
+=========================
+
+ENTRADA
+=======
+enEspera
+registraPedido 1 Avenida_America_100
+enEspera
+pedidoPreparado 1
+enEspera
+
+SALIDA 
+======
+NO_HAY_PEDIDOS_EN_FILA_PREPARADOS
+REGISTRO_PEDIDO_OK
+NO_HAY_PEDIDOS_EN_FILA_PREPARADOS
+OK
+HAY_PEDIDOS_EN_FILA_PREPARADOS
+
+
+=========================
+PARA PROBAR pedidoEnCamino
+=========================
+
+ENTRADA
+=======
+pedidoEnCamino
+iniciaJornada 3 0005ccc Paula 0001aaa Pedro 0003bbb Ian
+pedidoEnCamino
+registraPedido 1 Avenida_America_100
+enEspera
+pedidoEnCamino
+pedidoPreparado 1
+enEspera
+pedidoEnCamino
+estadoPedido 1
+enEspera
+registraPedido 3 Calle_Alcala_60
+registraPedido 2 Calle_Arenal_2
+pedidoPreparado 3
+pedidoPreparado 2
+enEspera
+pedidoEnCamino
+enEspera
+pedidoEnCamino
+enEspera
+registraPedido 4 Calle_Princesa_40
+pedidoPreparado 4
+pedidoEnCamino
+
+SALIDA 
+======
+ERROR_ASIGNACION
+RIDERS_INCORPORADOS
+ERROR_ASIGNACION
+REGISTRO_PEDIDO_OK
+NO_HAY_PEDIDOS_EN_FILA_PREPARADOS
+ERROR_ASIGNACION
+OK
+HAY_PEDIDOS_EN_FILA_PREPARADOS
+1 Avenida_America_100 ASIGNADO A 0001aaa Pedro
+EN_CAMINO
+NO_HAY_PEDIDOS_EN_FILA_PREPARADOS
+REGISTRO_PEDIDO_OK
+REGISTRO_PEDIDO_OK
+OK
+OK
+HAY_PEDIDOS_EN_FILA_PREPARADOS
+3 Calle_Alcala_60 ASIGNADO A 0003bbb Ian
+HAY_PEDIDOS_EN_FILA_PREPARADOS
+2 Calle_Arenal_2 ASIGNADO A 0005ccc Paula
+NO_HAY_PEDIDOS_EN_FILA_PREPARADOS
+REGISTRO_PEDIDO_OK
+OK
+4 Calle_Princesa_40 ASIGNADO A 0001aaa Pedro
+
+
+=========================
+PARA PROBAR pedidoEntregado
+=========================
+
+ENTRADA
+=======
+pedidoEntregado 1
+registraPedido 1 Avenida_America_100
+pedidoEntregado 1
+pedidoPreparado 1
+pedidoEntregado 1
+pedidoEnCamino
+pedidoEntregado 1
+estadoPedido 1
+iniciaJornada 3 0005ccc Paula 0001aaa Pedro 0003bbb Ian
+pedidoEnCamino
+pedidoEntregado 1
+estadoPedido 1
+
+SALIDA 
+======
+ID_PEDIDO_INEXISTENTE
+REGISTRO_PEDIDO_OK
+PEDIDO_ACTIVO
+OK
+PEDIDO_ACTIVO
+ERROR_ASIGNACION
+PEDIDO_ACTIVO
+PREPARADO
+RIDERS_INCORPORADOS
+1 Avenida_America_100 ASIGNADO A 0001aaa Pedro
+ADIOS_PEDIDO
+ID_PEDIDO_INEXISTENTE
+

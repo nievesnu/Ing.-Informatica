@@ -36,6 +36,7 @@ private:
 
   // Añade la cabecera de los métodos auxiliares privados que necesites
   // Impleméntalos fuera de la clase
+  int buscar_posicion(int inicio) const;
 
 };
 
@@ -46,51 +47,52 @@ Teatro::Teatro(): reservas(MAX_RESERVAS), num_reservas(0) { }
 // Implementam aquí los restantes métodos de la clase, tanto los públicos
 // como los privados
 
+// bussqueda binaria O(logN)
+int Teatro::buscar_posicion(int inicio) const {
+    int izq = 0;
+    int der = num_reservas - 1;
+    while (izq <= der) {
+        int centro = izq + (der - izq) / 2;
+        if (reservas[centro].inicio == inicio) return centro;
+        if (reservas[centro].inicio < inicio) izq = centro + 1;
+        else der = centro - 1;
+    }
+    return izq;
+}
+
 bool Teatro::nueva_reserva(int inicio, int fin, string nombre){
-    int i = 0;
-    bool reservado = true;
-    while(i < num_reservas) {
-        if(!(fin < reservas[i].inicio || inicio > reservas[i].fin)){
-            reservado = false;
-            return reservado;
-        }
-        i++;
-    }i = 0;
-
-    while (i < num_reservas && reservas[i].inicio < inicio) i++;
-
-    for (int j = num_reservas; j > i; j--) {
+    if (num_reservas >= MAX_RESERVAS) return false;
+    int pos = buscar_posicion(inicio);
+    
+    if (pos > 0 && reservas[pos - 1].fin >= inicio) return false; 
+    if (pos < num_reservas && reservas[pos].inicio <= fin) return false;
+    
+    for (int j = num_reservas; j > pos; j--) {
         reservas[j] = reservas[j - 1];
     }
 
-    reservas[i].inicio = inicio;
-    reservas[i].fin = fin;
-    reservas[i].nombre = nombre;
+    reservas[pos].inicio = inicio;
+    reservas[pos].fin = fin;
+    reservas[pos].nombre = nombre;
 
     num_reservas++;
-    return reservado;
+    return true;
 }
-
 
 string Teatro::nombre_reserva(int num_butaca){
     
-    int i = 0;
-        while (i < num_reservas){
-            if (reservas[i].inicio <= num_butaca &&
-                num_butaca <= reservas[i].fin) {
-                return reservas[i].nombre;
-            }
-            i++;
-        }
+   int pos = buscar_posicion(num_butaca);
+
+   //primero miro si la reserva tiene la butaca o si es la anterior sino esta libre
+    if (pos < num_reservas && num_butaca >= reservas[pos].inicio && num_butaca <= reservas[pos].fin)  return reservas[pos].nombre;
+    if (pos > 0 && num_butaca >= reservas[pos - 1].inicio && num_butaca <= reservas[pos - 1].fin) return reservas[pos - 1].nombre;
+    
     return "";
 }
 
 bool tratar_caso() {
-
     int N, Q;
-    cin >> N >> Q; //reservas y consultas
-
-    if (N == 0 && Q == 0) return false; //no hay entrada
+    if (!(cin >> N >> Q) || (N == 0 && Q == 0)) return false;
 
     Teatro teatro;
 
@@ -104,10 +106,8 @@ bool tratar_caso() {
         else
             cout << "X";
     }
+    cout << "\n"; // Es más rápido usar "\n" que endl en jueces automáticos
 
-    cout << endl;
-
-    //consultas
     for (int i = 0; i < Q; i++) {
         int butaca;
         cin >> butaca;
@@ -115,13 +115,12 @@ bool tratar_caso() {
         string nombre = teatro.nombre_reserva(butaca);
 
         if (nombre == "")
-            cout << "LIBRE" << endl;
+            cout << "LIBRE\n";
         else
-            cout << nombre << endl;
+            cout << nombre << "\n";
     }
 
-    cout << "---" << endl;
-
+    cout << "---\n";
     return true;
 }
 
